@@ -103,7 +103,19 @@ main .wrap{padding-block:24px 40px}
 .empty{padding:40px 0;color:var(--muted)}
 #mapView{padding-block:20px 40px}
 .mapbox{background:var(--sea);border:1px solid var(--line);border-radius:6px;overflow:hidden}
-.mapbox svg{display:block;width:100%;height:auto}
+.mapbox svg{display:block;width:100%;height:auto;cursor:grab;touch-action:none}
+.mapbox svg:active{cursor:grabbing}
+.mapwrap{position:relative}
+.zoomctl{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--surface)}
+.zoomctl button{width:36px;height:36px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:700 20px var(--f-body);line-height:1;cursor:pointer;display:grid;place-items:center}
+.zoomctl button:last-child{border-bottom:0}
+.zoomctl button:hover{background:var(--chipbg)}
+.maphint{margin:8px 0 0}
+.mapbox .country,.mapbox .uf{vector-effect:non-scaling-stroke}
+.mapbox .uf{fill:none;stroke:color-mix(in srgb,var(--forest) 55%,var(--land));stroke-width:.8;pointer-events:none}
+.mapbox .uf.on{fill:color-mix(in srgb,var(--yellow) 30%,transparent);stroke:var(--ink);stroke-width:1.6}
+.mapbox .uflbl{font:700 11px var(--f-mono);fill:var(--muted);text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:var(--land);stroke-width:3px}
+.ufhead{font-family:var(--f-display);font-weight:700;font-size:22px;text-transform:uppercase;margin:4px 0 10px}
 .mapbox .country{fill:var(--land);stroke:var(--bg);stroke-width:.5}
 .mapbox .brazil{fill:color-mix(in srgb,var(--forest) 18%,var(--land))}
 .pin{cursor:pointer}
@@ -200,9 +212,18 @@ footer p{max-width:75ch;margin:0 0 8px}
           <button data-zoom="world" aria-pressed="true">Mundo</button>
           <button data-zoom="br" aria-pressed="false">Brasil</button>
         </div>
+        <select id="fUF" aria-label="Ir para um estado"><option value="">Ir para um estado…</option></select>
         <div class="legend"><span><i style="background:var(--forest)"></i>Brasil</span><span><i style="background:var(--sky)"></i>Exterior</span><span><i style="background:var(--yellow)"></i>Eu vou estar lá</span></div>
       </div>
-      <div class="mapbox" id="mapbox"><p class="hint" style="padding:20px">Carregando o mapa…</p></div>
+      <div class="mapwrap">
+        <div class="mapbox" id="mapbox"><p class="hint" style="padding:20px">Carregando o mapa…</p></div>
+        <div class="zoomctl" role="group" aria-label="Zoom">
+          <button id="zIn" aria-label="Aproximar">+</button>
+          <button id="zOut" aria-label="Afastar">−</button>
+          <button id="zReset" aria-label="Ver mapa inteiro" title="Ver mapa inteiro"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+        </div>
+      </div>
+      <p class="hint maphint">Use + e −, a rolagem do mouse ou dois dedos pra dar zoom. Arraste pra navegar.</p>
       <div id="mapCard"><p class="hint">Toque num ponto para ver a prova.</p></div>
     </div>
   </section>
@@ -315,36 +336,93 @@ async function loadWorld(){
   try{const res=await fetch("world-50m.json");const t=await res.json();world=topojson.feature(t,t.objects.countries)}
   catch(e){worldErr=true}
 }
+// Divisas dos estados: malha oficial do IBGE (codarea → sigla)
+const UFCOD={11:"RO",12:"AC",13:"AM",14:"RR",15:"PA",16:"AP",17:"TO",21:"MA",22:"PI",23:"CE",24:"RN",25:"PB",26:"PE",27:"AL",28:"SE",29:"BA",31:"MG",32:"ES",33:"RJ",35:"SP",41:"PR",42:"SC",43:"RS",50:"MS",51:"MT",52:"GO",53:"DF"};
+const UFNOME={AC:"Acre",AL:"Alagoas",AP:"Amapá",AM:"Amazonas",BA:"Bahia",CE:"Ceará",DF:"Distrito Federal",ES:"Espírito Santo",GO:"Goiás",MA:"Maranhão",MT:"Mato Grosso",MS:"Mato Grosso do Sul",MG:"Minas Gerais",PA:"Pará",PB:"Paraíba",PR:"Paraná",PE:"Pernambuco",PI:"Piauí",RJ:"Rio de Janeiro",RN:"Rio Grande do Norte",RS:"Rio Grande do Sul",RO:"Rondônia",RR:"Roraima",SC:"Santa Catarina",SP:"São Paulo",SE:"Sergipe",TO:"Tocantins"};
+let ufs=null;
+async function loadUF(){
+  if(ufs)return;
+  try{const t=await fetch("br-uf.json").then(r=>r.json());ufs=topojson.feature(t,t.objects.BRUF).features;ufs.forEach(f=>f.uf=UFCOD[+f.properties.codarea])}
+  catch(e){ufs=[]}
+}
+const mz={zoom:null,svg:null,proj:null,path:null,k:1,t:null,W:960,H:500};
+function fillUF(){
+  const sel=document.getElementById("fUF"),cur=st.uf||"";
+  const has=new Set(filtered().filter(r=>r.br).map(r=>r.reg));
+  sel.innerHTML=`<option value="">Ir para um estado…</option>`+Object.keys(UFNOME).sort((a,b)=>UFNOME[a].localeCompare(UFNOME[b])).map(u=>`<option value="${u}">${UFNOME[u]} (${u})${has.has(u)?"":" · sem provas"}</option>`).join("");
+  sel.value=cur;
+}
 async function renderMap(){
   const box=document.getElementById("mapbox");
-  await loadWorld();
+  await Promise.all([loadWorld(),loadUF()]);
   if(worldErr||!window.d3){box.innerHTML=`<p class="hint" style="padding:20px">Não deu pra carregar o mapa. Usa a visualização em lista.</p>`;return}
+  fillUF();
   const W=960,H=st.zoom==="br"?760:500;
   const L=filtered();
   const proj=st.zoom==="br"
     ?d3.geoMercator().fitExtent([[30,30],[W-30,H-30]],world.features.find(f=>f.id==="076"))
     :d3.geoNaturalEarth1().fitExtent([[10,10],[W-10,H-10]],{type:"Sphere"});
   const path=d3.geoPath(proj);
+  Object.assign(mz,{proj,path,W,H});
   const pts=L.filter(r=>st.zoom==="world"||r.br).map(r=>({r,p:proj([r.lon,r.lat])}));
   pts.sort((a,b)=>(a.r.me||0)-(b.r.me||0));
-  const svg=[`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Mapa das provas">`];
+  const svg=[`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Mapa das provas"><g class="zl">`];
   world.features.forEach(f=>svg.push(`<path class="country${f.id==="076"?" brazil":""}" d="${path(f)}"/>`));
+  ufs.forEach(f=>svg.push(`<path class="uf${st.uf===f.uf?" on":""}" d="${path(f)}"/>`));
+  ufs.forEach(f=>{const c=path.centroid(f);if(isFinite(c[0]))svg.push(`<text class="uflbl" data-x="${c[0]}" data-y="${c[1]}" x="${c[0]}" y="${c[1]}">${f.uf}</text>`)});
   pts.forEach(({r,p})=>{
     const c=r.me?"var(--yellow)":r.br?"var(--forest)":"var(--sky)";
-    svg.push(`<g class="pin${st.sel===r.id?" sel":""}" data-id="${r.id}" tabindex="0" role="button" aria-label="${esc(r.n)}" opacity="${isPast(r)?.5:1}"><circle cx="${p[0]}" cy="${p[1]}" r="${r.me?14:11}" fill="${c}" opacity=".22"/><circle class="o" cx="${p[0]}" cy="${p[1]}" r="${r.me?8:6}" fill="${c}"/></g>`);
+    svg.push(`<g class="pin${st.sel===r.id?" sel":""}" data-id="${r.id}" data-x="${p[0]}" data-y="${p[1]}" transform="translate(${p[0]},${p[1]})" tabindex="0" role="button" aria-label="${esc(r.n)}" opacity="${isPast(r)?.5:1}"><circle r="${r.me?14:11}" fill="${c}" opacity=".22"/><circle class="o" r="${r.me?8:6}" fill="${c}"/></g>`);
   });
-  svg.push("</svg>");
+  svg.push("</g></svg>");
   box.innerHTML=svg.join("");
-  box.querySelectorAll(".pin").forEach(g=>{
-    const pick=()=>{st.sel=+g.dataset.id;renderMap();showCard()};
+  const s=d3.select(box.querySelector("svg")),layer=s.select("g.zl");
+  const pins=s.selectAll(".pin"),lbls=s.selectAll(".uflbl");
+  const onZoom=e=>{
+    const t=e.transform;mz.k=t.k;mz.t=t;
+    layer.attr("transform",t);
+    pins.attr("transform",function(){return `translate(${this.dataset.x},${this.dataset.y}) scale(${1/t.k})`});
+    lbls.attr("transform",function(){return `translate(${this.dataset.x},${this.dataset.y}) scale(${1/t.k}) translate(${-this.dataset.x},${-this.dataset.y})`})
+        .attr("display",(st.zoom==="br"||t.k>=3)?null:"none");
+  };
+  mz.zoom=d3.zoom().scaleExtent([1,st.zoom==="br"?24:60]).translateExtent([[0,0],[W,H]]).on("zoom",onZoom);
+  mz.svg=s;
+  s.call(mz.zoom).on("dblclick.zoom",null);
+  s.call(mz.zoom.transform,mz.t||d3.zoomIdentity);
+  pins.each(function(){
+    const g=this,pick=()=>{st.sel=+g.dataset.id;renderMap();showCard()};
     g.addEventListener("click",pick);
     g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick()}});
   });
   if(st.sel!==null&&!L.some(r=>r.id===st.sel)){st.sel=null;showCard()}
 }
-function showCard(){
-  document.getElementById("mapCard").innerHTML=st.sel===null?`<p class="hint">Toque num ponto para ver a prova.</p>`:card(R[st.sel]);
+function zoomBy(f){if(mz.svg)mz.svg.transition().duration(250).call(mz.zoom.scaleBy,f)}
+function zoomToUF(u){
+  const f=ufs&&ufs.find(x=>x.uf===u);if(!f||!mz.svg)return;
+  const [[x0,y0],[x1,y1]]=mz.path.bounds(f),pad=40;
+  const k=Math.min(mz.zoom.scaleExtent()[1],0.9/Math.max((x1-x0)/mz.W,(y1-y0)/mz.H));
+  const t=d3.zoomIdentity.translate(mz.W/2,mz.H/2).scale(k).translate(-(x0+x1)/2,-(y0+y1)/2);
+  mz.svg.transition().duration(600).call(mz.zoom.transform,t);
 }
+function showCard(){
+  const el=document.getElementById("mapCard");
+  if(st.sel!==null){el.innerHTML=card(R[st.sel]);return}
+  if(st.uf){
+    const L=filtered().filter(r=>r.br&&r.reg===st.uf);
+    el.innerHTML=`<h3 class="ufhead">${UFNOME[st.uf]}: ${L.length} prova${L.length===1?"":"s"}</h3>`+(L.length?`<div class="list">${L.map(card).join("")}</div>`:`<p class="hint">Nenhuma prova nesse estado com os filtros atuais.</p>`);
+    return;
+  }
+  el.innerHTML=`<p class="hint">Toque num ponto para ver a prova, ou escolha um estado.</p>`;
+}
+document.getElementById("zIn").onclick=()=>zoomBy(1.8);
+document.getElementById("zOut").onclick=()=>zoomBy(1/1.8);
+document.getElementById("zReset").onclick=()=>{st.uf="";mz.t=null;document.getElementById("fUF").value="";if(mz.svg){mz.svg.selectAll(".uf").classed("on",false);mz.svg.transition().duration(400).call(mz.zoom.transform,d3.zoomIdentity)}showCard()};
+document.getElementById("fUF").onchange=async e=>{
+  st.uf=e.target.value;st.sel=null;
+  if(!st.uf){document.getElementById("zReset").click();return}
+  if(st.zoom!=="br"){st.zoom="br";setPressed("[data-zoom]","zoom","br");mz.t=null}
+  await renderMap();showCard();zoomToUF(st.uf);
+};
 
 /* ---------- controles ---------- */
 function setPressed(sel,attr,val){document.querySelectorAll(sel).forEach(b=>b.setAttribute("aria-pressed",String(b.dataset[attr]===val)))}
@@ -360,7 +438,7 @@ document.getElementById("vList").onclick=()=>{st.view="list";saveView("list");re
 document.getElementById("vMap").onclick=()=>{st.view="map";saveView("map");render()};
 document.querySelectorAll("[data-yr]").forEach(b=>b.onclick=()=>{st.yr=b.dataset.yr;setPressed("[data-yr]","yr",st.yr);fillMonths();render()});
 document.querySelectorAll("[data-reg]").forEach(b=>b.onclick=()=>{st.reg=b.dataset.reg;setPressed("[data-reg]","reg",st.reg);if(st.reg==="BR"){st.zoom="br";setPressed("[data-zoom]","zoom","br")}render()});
-document.querySelectorAll("[data-zoom]").forEach(b=>b.onclick=()=>{st.zoom=b.dataset.zoom;setPressed("[data-zoom]","zoom",st.zoom);renderMap()});
+document.querySelectorAll("[data-zoom]").forEach(b=>b.onclick=()=>{st.zoom=b.dataset.zoom;setPressed("[data-zoom]","zoom",st.zoom);mz.t=null;st.uf="";renderMap();showCard()});
 fm.onchange=()=>{st.month=fm.value;render()};
 document.getElementById("fClim").onchange=e=>{st.clim=e.target.value;render()};
 document.getElementById("list").innerHTML=`<p class="empty">Carregando as provas…</p>`;
