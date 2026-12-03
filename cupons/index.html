@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cupons do Bariátrico</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: coluna única estreita como um link na bio; cabeçalho com a assinatura, busca + categorias, cupons como tíquetes destacáveis */
+:root{
+  --bg:#f3f1ea; --surface:#fbfaf6; --ink:#1b2620; --muted:#5b685f; --line:#d8d6cb;
+  --forest:#1f4d3a; --yellow:#f5c518; --yellow-ink:#1b2620; --chipbg:#e8e6dc;
+  --f-display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-body:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111613; --surface:#18201c; --ink:#e8ece6; --muted:#9aa89e; --line:#2c3831;
+  --forest:#6fbf95; --yellow:#f5c518; --yellow-ink:#111613; --chipbg:#24302a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111613; --surface:#18201c; --ink:#e8ece6; --muted:#9aa89e; --line:#2c3831;
+  --forest:#6fbf95; --yellow:#f5c518; --yellow-ink:#111613; --chipbg:#24302a; color-scheme:dark}
+*{box-sizing:border-box}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5}
+a{color:inherit}
+.wrap{max-width:640px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.hl{background:linear-gradient(transparent 52%,var(--yellow) 52%,var(--yellow) 92%,transparent 92%);padding:0 .08em}
+header .wrap{padding-block:32px 20px}
+.sig{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.badge{width:52px;height:52px;border-radius:50%;background:var(--ink);color:var(--yellow);display:grid;place-items:center;font:800 21px var(--f-display);flex:none}
+.sig b{display:block;font-family:var(--f-display);font-size:21px;text-transform:uppercase;letter-spacing:.02em;line-height:1.1}
+.sig a{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);text-decoration:none}
+.sig a:hover{color:var(--ink);text-decoration:underline}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(44px,12vw,68px);line-height:.9;text-transform:uppercase;margin:0 0 12px;letter-spacing:-.01em}
+.lede{margin:0;color:var(--muted)}
+.lede b{color:var(--ink)}
+.cal{display:flex;align-items:center;gap:14px;margin-top:20px;padding:14px 16px;border:2px solid var(--ink);border-radius:8px;text-decoration:none;background:var(--surface)}
+.cal:hover{background:var(--yellow);color:var(--yellow-ink)}
+.cal svg{width:28px;height:28px;flex:none}
+.cal strong{display:block;font-family:var(--f-display);font-size:20px;text-transform:uppercase;line-height:1.1}
+.cal span{font-size:13px;color:var(--muted)}
+.cal:hover span{color:var(--yellow-ink)}
+.cal .arr{margin-left:auto;font:700 20px var(--f-display)}
+.tools{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--line)}
+.tools .wrap{padding-block:10px;display:grid;gap:8px}
+input[type=search]{width:100%;font:500 15px var(--f-body);padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink)}
+.cats{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 12.5px var(--f-body);padding:6px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.cats button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+main .wrap{padding-block:20px 40px}
+section.cat{margin-bottom:26px}
+section.cat h2{font-family:var(--f-display);font-weight:700;font-size:22px;text-transform:uppercase;letter-spacing:.03em;margin:0 0 10px;border-bottom:2px solid var(--ink);padding-bottom:3px;display:flex;justify-content:space-between;align-items:baseline}
+section.cat h2 small{font:500 12px var(--f-mono);color:var(--muted);text-transform:none;letter-spacing:0}
+.list{display:grid;gap:10px}
+.tk{display:grid;grid-template-columns:minmax(0,1fr) auto;background:var(--surface);border:1px solid var(--line);border-radius:8px;position:relative}
+.tk .info{padding:12px 14px;min-width:0}
+.tk .name{font-weight:700;font-size:15.5px;line-height:1.2}
+.tk .handle{font-family:var(--f-mono);font-size:12px;color:var(--muted);text-decoration:none}
+.tk .handle:hover{color:var(--ink);text-decoration:underline}
+.tk .what{font-size:12.5px;color:var(--muted);margin-top:2px}
+.tk .cut{border-left:2px dashed var(--line);padding:10px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:128px}
+.tk .cut::before,.tk .cut::after{content:"";position:absolute;right:calc(128px + 12px + 12px - 9px);width:16px;height:16px;border-radius:50%;background:var(--bg);border:1px solid var(--line)}
+.tk .cut::before{top:-9px}.tk .cut::after{bottom:-9px}
+.code{font:700 15px var(--f-mono);letter-spacing:.04em}
+.copy{border:0;border-radius:999px;background:var(--yellow);color:var(--yellow-ink);font:700 12.5px var(--f-body);padding:6px 14px;cursor:pointer;min-width:92px}
+.copy.ok{background:var(--forest);color:var(--bg)}
+.empty{color:var(--muted);padding:24px 0}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+footer .wrap{padding-block:20px 36px}
+footer p{margin:0 0 8px}
+footer a{font-weight:600;color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);font:600 14px var(--f-body);padding:10px 18px;border-radius:999px;z-index:9}
+@media (max-width:420px){
+  .tk .cut{min-width:112px;padding:10px 8px}
+  .tk .cut::before,.tk .cut::after{right:calc(112px + 8px + 8px - 9px)}
+  .copy{min-width:84px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="sig">
+      <div class="badge" aria-hidden="true">BM</div>
+      <div><b>Bariátrico Maratonista</b><a href="https://www.instagram.com/bariatricomaratonista/" target="_blank" rel="noopener">@bariatricomaratonista · Elton Ribeiro</a></div>
+    </div>
+    <h1>Meus <span class="hl">cupons</span></h1>
+    <p class="lede">Tudo que eu uso pra treinar, correr e me recuperar, com desconto pra você. Toca em <b>Copiar</b> e cola no carrinho. <b>O esporte salva, cura e transforma.</b></p>
+    <a class="cal" href="/calendario/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 20 9 8l4 6 3-4 6 10Z"/><circle cx="17" cy="5" r="2"/></svg>
+      <div><strong>Calendário Trail 2026–27</strong><span>Provas no Brasil e no mundo, com clima e mapa</span></div>
+      <span class="arr" aria-hidden="true">→</span>
+    </a>
+  </div>
+</header>
+
+<div class="tools">
+  <div class="wrap">
+    <input type="search" id="q" placeholder="Buscar marca, ex.: tênis, Coros, Indomit" aria-label="Buscar cupom">
+    <div class="cats" id="cats" role="group" aria-label="Categorias"></div>
+  </div>
+</div>
+
+<main><div class="wrap" id="list"></div></main>
+
+<footer>
+  <div class="wrap">
+    <p>Cupom não funcionou ou acabou? Me chama no direct do <a href="https://www.instagram.com/bariatricomaratonista/" target="_blank" rel="noopener">@bariatricomaratonista</a> que eu vejo com a marca.</p>
+    <p>Alguns links são parcerias: usando o cupom você ganha desconto e ainda apoia o meu conteúdo.</p>
+  </div>
+</footer>
+
+<script>
+const CATS=[
+ {id:"tenis",t:"Tênis, roupas e acessórios",short:"Tênis e roupas",items:[
+  ["Corra Barato","corrabarato","ELTON","Tênis de corrida"],
+  ["Centauro","centauroesporte","ERBM","Loja de esportes"],
+  ["Insider","insiderstore","ELTONRIBEIRO","Roupas de tecnologia"],
+  ["NNormal · Wildrun","wildrun.br","ELTON","Tênis de trail"],
+  ["361° Brasil","361brasil","ELTON10","Tênis de corrida"],
+  ["Macboot","macbootoficial","BARIATRICO","Botas e calçados outdoor"],
+  ["Fiber","fiber.oficial","ELTON","Acessórios de treino"],
+  ["Azteq","azteqbrasil","ELTON","Equipamento de trail"],
+  ["Baixa Pace","baixapace","ELTON10","Óculos esportivos"]]},
+ {id:"tec",t:"Tecnologia",short:"Tecnologia",items:[
+  ["Strava","strava","ELTON","App de treino"],
+  ["Coros","coros_br","ELTON","Relógios GPS"]]},
+ {id:"provas",t:"Provas e eventos",short:"Provas",items:[
+  ["Indomit","indomit.trail","ELTON10","Provas de trail"],
+  ["Maratona de Belo Horizonte","maratonaoficialdebelohorizonte","ELTON","Inscrição"],
+  ["Iguana Sports","iguanasports","BARIATRICO10","Provas e circuitos"]]},
+ {id:"cuidados",t:"Cuidados pessoais",short:"Cuidados",items:[
+  ["Manual","manual.com.br","BARIATRICO","Saúde masculina"],
+  ["Peak Beauty","peakbeautybr","ELTON","Cuidados com a pele"]]},
+ {id:"hidra",t:"Hidratação e suplementação",short:"Hidratação",items:[
+  ["Liquidz","liquidz_br","ELTON","Hidratação"],
+  ["Bananinha Paraibuna","bananinhaparaibuna","BPELTON15","Energia na prova"]]},
+ {id:"foto",t:"Fotografia esportiva",short:"Fotos",items:[
+  ["Foto PBR","fotopbroficial","ELTON10","Suas fotos de prova"]]}
+];
+const st={cat:"",q:""};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+
+const catsEl=document.getElementById("cats");
+catsEl.innerHTML=[`<button data-c="" aria-pressed="true">Todos</button>`].concat(CATS.map(c=>`<button data-c="${c.id}" aria-pressed="false">${esc(c.short)}</button>`)).join("");
+catsEl.querySelectorAll("button").forEach(b=>b.onclick=()=>{st.cat=b.dataset.c;catsEl.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));render()});
+document.getElementById("q").addEventListener("input",e=>{st.q=norm(e.target.value.trim());render()});
+
+function render(){
+  const el=document.getElementById("list");
+  const out=CATS.filter(c=>!st.cat||c.id===st.cat).map(c=>{
+    const items=c.items.filter(([n,h,code,w])=>!st.q||norm([n,h,code,w,c.t].join(" ")).includes(st.q));
+    if(!items.length)return "";
+    return `<section class="cat"><h2>${esc(c.t)} <small>${items.length} cupo${items.length>1?"ns":"m"}</small></h2><div class="list">${items.map(([n,h,code,w])=>`
+      <div class="tk">
+        <div class="info">
+          <div class="name">${esc(n)}</div>
+          <a class="handle" href="https://www.instagram.com/${encodeURI(h)}/" target="_blank" rel="noopener">@${esc(h)}</a>
+          <div class="what">${esc(w)}</div>
+        </div>
+        <div class="cut">
+          <span class="code">${esc(code)}</span>
+          <button class="copy" data-code="${esc(code)}" aria-label="Copiar cupom ${esc(code)} de ${esc(n)}">Copiar</button>
+        </div>
+      </div>`).join("")}</div></section>`;
+  }).join("");
+  el.innerHTML=out||`<p class="empty">Nenhum cupom com esse nome. Tenta outra palavra.</p>`;
+}
+let toastT;
+function toast(msg){let t=document.querySelector(".toast");if(!t){t=document.createElement("div");t.className="toast";t.setAttribute("role","status");document.body.appendChild(t)}t.textContent=msg;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{t.hidden=true},1800)}
+function selectText(el){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r)}
+document.getElementById("list").addEventListener("click",e=>{
+  const b=e.target.closest(".copy");if(!b)return;
+  const code=b.dataset.code,codeEl=b.previousElementSibling;
+  const done=()=>{b.textContent="Copiado!";b.classList.add("ok");toast(`Cupom ${code} copiado`);setTimeout(()=>{b.textContent="Copiar";b.classList.remove("ok")},1800)};
+  try{navigator.clipboard.writeText(code).then(done,()=>{selectText(codeEl);toast("Cupom selecionado: segura e copia")})}
+  catch(err){selectText(codeEl);toast("Cupom selecionado: segura e copia")}
+});
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Calendário de trail, montanha e ultra no Brasil e no mundo, com clima, altitude e mapa. Por @bariatricomaratonista.">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,"Segoe UI",sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Calendário Trail do Bariátrico</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: cabeçalho com assinatura do @bariatricomaratonista, barra de filtros fixa, Lista/Mapa; meses com cartões tipo número de peito; destaque amarelo de marca-texto (o mesmo das legendas dos Reels) */
+:root{
+  --bg:#f3f1ea; --surface:#fbfaf6; --ink:#1b2620; --muted:#5b685f; --line:#d8d6cb;
+  --forest:#1f4d3a; --yellow:#f5c518; --yellow-ink:#1b2620; --sky:#2f6f9f; --snow:#7c8fa6; --hot:#c2431a;
+  --land:#e2dfd2; --sea:#e9eef0; --chipbg:#e8e6dc;
+  --f-display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-body:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111613; --surface:#18201c; --ink:#e8ece6; --muted:#9aa89e; --line:#2c3831;
+  --forest:#6fbf95; --yellow:#f5c518; --yellow-ink:#111613; --sky:#79b4de; --snow:#a9b8cb; --hot:#ef6a3d;
+  --land:#24302a; --sea:#141b18; --chipbg:#24302a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111613; --surface:#18201c; --ink:#e8ece6; --muted:#9aa89e; --line:#2c3831;
+  --forest:#6fbf95; --yellow:#f5c518; --yellow-ink:#111613; --sky:#79b4de; --snow:#a9b8cb; --hot:#ef6a3d;
+  --land:#24302a; --sea:#141b18; --chipbg:#24302a; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.hl{background:linear-gradient(transparent 52%,var(--yellow) 52%,var(--yellow) 92%,transparent 92%);padding:0 .08em;color:inherit}
+header.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+header.hero svg.topo{position:absolute;inset:0;width:100%;height:100%;opacity:.55;pointer-events:none}
+.hero .wrap{position:relative;padding-block:28px 28px}
+.sig{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.mono-badge{width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--yellow);display:grid;place-items:center;font:800 18px var(--f-display);letter-spacing:.02em;flex:none}
+.sig .who{line-height:1.2;min-width:0}
+.sig .who b{display:block;font-family:var(--f-display);font-size:20px;text-transform:uppercase;letter-spacing:.02em}
+.sig .who a{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);text-decoration:none}
+.sig .who a:hover{color:var(--ink);text-decoration:underline}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(46px,8.5vw,90px);line-height:.9;margin:0 0 14px;text-transform:uppercase;letter-spacing:-.01em;text-wrap:balance}
+h1 .yr{color:var(--forest)}
+.lede{max-width:60ch;color:var(--muted);margin:0;font-size:16px}
+.lede b{color:var(--ink)}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:700 14px var(--f-body);padding:10px 16px;border-radius:999px;text-decoration:none;border:2px solid var(--ink)}
+.btn.primary{background:var(--yellow);color:var(--yellow-ink);border-color:var(--yellow)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn svg{width:16px;height:16px}
+.stats{display:flex;flex-wrap:wrap;gap:24px;margin-top:24px;font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.stats b{display:block;font-family:var(--f-display);font-size:34px;line-height:1;color:var(--ink)}
+.stamp{font-family:var(--f-mono);font-size:12px;color:var(--muted);margin:14px 0 0}
+.stamp:empty{display:none}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding-block:10px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:none;color:var(--ink);font:600 13px var(--f-body);padding:7px 13px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+select{font:500 13px var(--f-body);padding:7px 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);max-width:100%}
+button:focus-visible,select:focus-visible,a:focus-visible,.pin:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+main .wrap{padding-block:24px 40px}
+.month{margin-bottom:34px}
+.month h2{font-family:var(--f-display);font-weight:700;font-size:28px;text-transform:uppercase;letter-spacing:.02em;margin:0 0 12px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;border-bottom:2px solid var(--ink);padding-bottom:4px}
+.month h2 small{font-family:var(--f-mono);font-size:12px;color:var(--muted);font-weight:400;letter-spacing:0;text-transform:none}
+.list{display:grid;gap:12px}
+.race{display:grid;grid-template-columns:92px minmax(0,1fr) 260px;gap:18px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 16px;align-items:start}
+.race.past{opacity:.62}
+.race.mine{border:2px solid var(--yellow)}
+.bib{border:2px solid var(--ink);border-radius:4px;text-align:center;padding:6px 4px;font-family:var(--f-display);position:relative;background:var(--surface)}
+.bib::before,.bib::after{content:"";position:absolute;top:5px;width:5px;height:5px;border-radius:50%;background:var(--line)}
+.bib::before{left:5px}.bib::after{right:5px}
+.bib .d{font-size:34px;font-weight:800;line-height:1}
+.bib .m{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.bib .r{font-family:var(--f-mono);font-size:10px;color:var(--muted)}
+.race h3{font-family:var(--f-display);font-weight:700;font-size:23px;line-height:1.05;margin:0 0 3px}
+.where{color:var(--muted);font-size:13.5px;margin:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.chip{font-family:var(--f-mono);font-size:11.5px;padding:2px 8px;border-radius:3px;background:var(--chipbg);color:var(--ink);white-space:nowrap}
+.chip.br{background:var(--forest);color:var(--bg)}
+.chip.wd{background:var(--sky);color:var(--bg)}
+.chip.circ{border:1px solid var(--muted);background:none;color:var(--muted)}
+.chip.done{background:none;border:1px dashed var(--muted);color:var(--muted)}
+.chip.me{background:var(--yellow);color:var(--yellow-ink);font-weight:600}
+.chip.warn{background:none;border:1px solid var(--hot);color:var(--hot)}
+.note{font-size:13px;color:var(--muted);margin:0}
+.src{font-family:var(--f-mono);font-size:11px;color:var(--muted);margin-top:6px}
+.src a{color:var(--sky)}
+.clima{border-left:1px dashed var(--line);padding-left:16px;font-size:13px}
+.clima .lbl{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.temp{font-family:var(--f-display);font-weight:700;font-size:22px;font-variant-numeric:tabular-nums}
+.grad{background:linear-gradient(90deg,var(--snow),var(--sky) 28%,var(--forest) 52%,var(--yellow) 76%,var(--hot))}
+.scale-wrap{position:relative;height:8px;margin:4px 0 2px}
+.scale{position:absolute;inset:0;border-radius:4px;opacity:.22}
+.scale-range{position:absolute;top:0;height:8px;border-radius:4px}
+.ticks{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:9.5px;color:var(--muted)}
+.clima p{margin:6px 0 0}
+.alt{font-family:var(--f-mono);font-size:11.5px;color:var(--ink);margin-top:6px}
+.empty{padding:40px 0;color:var(--muted)}
+#mapView{padding-block:20px 40px}
+.mapbox{background:var(--sea);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.mapbox svg{display:block;width:100%;height:auto}
+.mapbox .country{fill:var(--land);stroke:var(--bg);stroke-width:.5}
+.mapbox .brazil{fill:color-mix(in srgb,var(--forest) 18%,var(--land))}
+.pin{cursor:pointer}
+.pin circle.o{stroke:var(--surface);stroke-width:1.5}
+.pin.sel circle.o{stroke:var(--ink);stroke-width:2.5}
+.maptools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+#mapCard{margin-top:14px}
+.hint{font-size:13px;color:var(--muted)}
+.outro{background:var(--ink);color:var(--bg)}
+.outro .wrap{padding-block:36px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+.outro h2{font-family:var(--f-display);font-weight:800;font-size:clamp(30px,5vw,46px);line-height:.95;text-transform:uppercase;margin:0 0 8px;text-wrap:balance}
+.outro h2 .hl{color:var(--yellow-ink)}
+.outro p{margin:0;max-width:56ch;color:color-mix(in srgb,var(--bg) 78%,var(--ink))}
+.outro .btn.ghost{color:var(--bg);border-color:var(--bg)}
+.outro .ctas{margin:0;justify-content:flex-end}
+footer{border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+footer .wrap{padding-block:20px 32px}
+footer p{max-width:75ch;margin:0 0 8px}
+@media (max-width:760px){
+  .race{grid-template-columns:72px minmax(0,1fr);gap:12px}
+  .clima{grid-column:1 / -1;border-left:0;border-top:1px dashed var(--line);padding:10px 0 0}
+  .bib .d{font-size:28px}
+  .outro .wrap{grid-template-columns:1fr}
+  .outro .ctas{justify-content:flex-start}
+}
+@media (prefers-reduced-motion:no-preference){.race{transition:border-color .15s}.race:not(.mine):hover{border-color:var(--forest)}}
+</style>
+
+<header class="hero">
+  <svg class="topo" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="none" stroke="var(--line)" stroke-width="1.2">
+      <path d="M-20 340 C200 280 340 360 520 300 S860 180 1220 260"/>
+      <path d="M-20 310 C210 250 350 320 520 270 S840 150 1220 225"/>
+      <path d="M-20 280 C220 220 360 282 525 240 S830 124 1220 192"/>
+      <path d="M-20 250 C230 192 370 246 530 210 S820 100 1220 160"/>
+      <path d="M760 170 C800 130 880 120 920 150 S900 210 840 210 S720 210 760 170Z"/>
+      <path d="M800 170 C820 148 870 144 890 160 S870 192 838 190 S782 188 800 170Z"/>
+      <path d="M-20 220 C240 166 380 212 535 180 S810 78 1220 128"/>
+      <path d="M-20 190 C250 140 390 180 540 150 S800 56 1220 98"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <div class="sig">
+      <div class="mono-badge" aria-hidden="true">BM</div>
+      <div class="who"><b>Bariátrico Maratonista</b><a href="https://www.instagram.com/bariatricomaratonista/" target="_blank" rel="noopener">@bariatricomaratonista · Elton Ribeiro</a></div>
+    </div>
+    <h1>Calendário <span class="hl">Trail</span> <span class="yr">2026–27</span></h1>
+    <p class="lede">Pediram, eu montei. As provas de trail, montanha e ultra no <b>Brasil e no mundo</b>, mês a mês, com distância, altimetria e o clima que você vai pegar no dia. Escolhe a sua, salva o link e bora treinar. <b>O esporte salva, cura e transforma.</b></p>
+    <div class="ctas">
+      <a class="btn primary" href="https://www.instagram.com/bariatricomaratonista/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+        Seguir no Instagram</a>
+      <a class="btn ghost" href="/cupons/" target="_blank" rel="noopener">Cupons pra sua prova</a>
+    </div>
+    <div class="stats" id="stats"></div>
+    <p class="stamp" id="stamp"></p>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="Visualização">
+      <button id="vList" aria-pressed="true">Lista</button>
+      <button id="vMap" aria-pressed="false">Mapa</button>
+    </div>
+    <div class="seg" role="group" aria-label="Período">
+      <button data-yr="next" aria-pressed="true">Próximas</button>
+      <button data-yr="2026" aria-pressed="false">2026</button>
+      <button data-yr="2027" aria-pressed="false">2027</button>
+    </div>
+    <div class="seg" role="group" aria-label="Região">
+      <button data-reg="all" aria-pressed="true">Tudo</button>
+      <button data-reg="BR" aria-pressed="false">Brasil</button>
+      <button data-reg="W" aria-pressed="false">Mundo</button>
+    </div>
+    <select id="fMonth" aria-label="Mês"><option value="">Todos os meses</option></select>
+    <select id="fClim" aria-label="Clima">
+      <option value="">Qualquer clima</option>
+      <option value="frio">Frio (mín. abaixo de 8°C)</option>
+      <option value="ameno">Ameno</option>
+      <option value="quente">Calor (máx. acima de 29°C)</option>
+    </select>
+  </div>
+</div>
+
+<main>
+  <section id="listView"><div class="wrap" id="list"></div></section>
+  <section id="mapView" hidden>
+    <div class="wrap">
+      <div class="maptools">
+        <div class="seg" role="group" aria-label="Zoom do mapa">
+          <button data-zoom="world" aria-pressed="true">Mundo</button>
+          <button data-zoom="br" aria-pressed="false">Brasil</button>
+        </div>
+        <div class="legend"><span><i style="background:var(--forest)"></i>Brasil</span><span><i style="background:var(--sky)"></i>Exterior</span><span><i style="background:var(--yellow)"></i>Eu vou estar lá</span></div>
+      </div>
+      <div class="mapbox" id="mapbox"><p class="hint" style="padding:20px">Carregando o mapa…</p></div>
+      <div id="mapCard"><p class="hint">Toque num ponto para ver a prova.</p></div>
+    </div>
+  </section>
+</main>
+
+<section class="outro">
+  <div class="wrap">
+    <div>
+      <h2>Achou a sua? <span class="hl">Me marca</span> quando se inscrever</h2>
+      <p>Eu não comecei corredor. Foram 60 quilos ao longo da jornada até chegar nos 100 km. Se eu cheguei, você chega. Segue o @bariatricomaratonista pra acompanhar treino, prova e bastidor.</p>
+    </div>
+    <div class="ctas">
+      <a class="btn primary" href="https://www.instagram.com/bariatricomaratonista/" target="_blank" rel="noopener">Seguir @bariatricomaratonista</a>
+      <a class="btn ghost" href="/cupons/" target="_blank" rel="noopener">Cupons</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>Calendário montado por Elton Ribeiro (<a href="https://www.instagram.com/bariatricomaratonista/" target="_blank" rel="noopener">@bariatricomaratonista</a>).</b> Pode compartilhar, só não esquece de dar o crédito.</p>
+    <p><b>Como ler o clima:</b> faixa de mínima e máxima típica do mês da prova na região (média histórica aproximada), todas na mesma escala de −5°C a 40°C. Em montanha a temperatura cai cerca de 6°C a cada 1.000 m de subida, então olha a previsão na semana da largada.</p>
+    <p><b>Datas:</b> conferidas nos sites oficiais ou no calendário da Adventuremag em dezembro de 2026. Organizador pode mudar data e percurso; confirma sempre no site da prova antes de se inscrever.</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<script>
+// As provas ficam em provas.json, ao lado desta página.
+let R=[];
+
+const MES=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+const MCURTO=["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
+const DOW=["dom","seg","ter","qua","qui","sex","sáb"];
+const T0=-5,T1=40;
+const pct=t=>((Math.max(T0,Math.min(T1,t))-T0)/(T1-T0))*100;
+const dt=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const now=new Date();const TODAY=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
+const isPast=r=>(r.e||r.s)<TODAY;
+const climCat=r=>r.tmin<8?"frio":(r.tmax>29?"quente":"ameno");
+const ym=r=>r.s.slice(0,7);
+
+const st={yr:"next",reg:"all",month:"",clim:"",view:"list",zoom:"world",sel:null};
+try{if(localStorage.getItem("trail-view")==="map")st.view="map"}catch(e){}
+
+const fm=document.getElementById("fMonth");
+function fillMonths(){
+  const base=R.filter(inYear),cur=st.month;
+  const keys=[...new Set(base.map(ym))];
+  fm.innerHTML=`<option value="">Todos os meses</option>`+keys.map(k=>`<option value="${k}">${MES[+k.slice(5)-1]} ${k.slice(0,4)}</option>`).join("");
+  st.month=keys.includes(cur)?cur:"";fm.value=st.month;
+}
+function inYear(r){return st.yr==="next"?!isPast(r):r.s.startsWith(st.yr)}
+function filtered(){return R.filter(r=>inYear(r)&&(st.reg==="all"||(st.reg==="BR"?r.br:!r.br))&&(!st.month||ym(r)===st.month)&&(!st.clim||climCat(r)===st.clim))}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function dateRange(r){
+  const a=dt(r.s);if(!r.e)return DOW[a.getDay()];
+  const b=dt(r.e);return a.getMonth()===b.getMonth()?`até ${b.getDate()}`:`até ${b.getDate()}/${b.getMonth()+1}`;
+}
+function card(r){
+  const a=dt(r.s),past=isPast(r);
+  const loc=r.br?`${r.city} (${r.reg})`:`${r.city}${r.reg?", "+r.reg:""} · ${r.c}`;
+  const chips=[]
+    .concat(r.me?[`<span class="chip me">Eu vou estar lá</span>`]:[])
+    .concat(past?[`<span class="chip done">Já rolou</span>`]:[])
+    .concat(r.warn?[`<span class="chip warn">${esc(r.warn)}</span>`]:[])
+    .concat([`<span class="chip ${r.br?"br":"wd"}">${r.br?"Brasil":esc(r.c)}</span>`])
+    .concat(r.circ?[`<span class="chip circ">${esc(r.circ)}</span>`]:[])
+    .concat(r.dist.length?r.dist.map(d=>`<span class="chip">${esc(d)}</span>`):[`<span class="chip">Distâncias no site da prova</span>`]).join("");
+  const l=pct(r.tmin),w=Math.max(pct(r.tmax)-l,1.5);
+  const bgSize=(100/w*100).toFixed(1),bgPos=(w>=100?0:l/(100-w)*100).toFixed(1);
+  return `<article class="race${past?" past":""}${r.me?" mine":""}" id="r${r.id}">
+    <div class="bib"><div class="d">${a.getDate()}</div><div class="m">${MCURTO[a.getMonth()]}</div><div class="r">${a.getFullYear()} · ${dateRange(r)}</div></div>
+    <div style="min-width:0">
+      <h3>${esc(r.n)}</h3>
+      <p class="where">${esc(loc)}</p>
+      <div class="chips">${chips}</div>
+      ${r.nt?`<p class="note">${esc(r.nt)}</p>`:""}
+      <div class="src">Fonte: <a href="${r.src}" target="_blank" rel="noopener">${esc(r.srcN)}</a></div>
+    </div>
+    <div class="clima">
+      <div class="lbl">Clima típico em ${MES[a.getMonth()].toLowerCase()}</div>
+      <div class="temp">${r.tmin}° a ${r.tmax}°C</div>
+      <div class="scale-wrap"><div class="scale grad"></div><div class="scale-range grad" style="left:${l}%;width:${w}%;background-size:${bgSize}% 100%;background-position:${bgPos}% 0"></div></div>
+      <div class="ticks"><span>−5°</span><span>10°</span><span>25°</span><span>40°</span></div>
+      <p>${esc(r.cl)}</p>
+      <div class="alt">▲ ${esc(r.alt)}</div>
+    </div>
+  </article>`;
+}
+function renderList(){
+  const L=filtered(),el=document.getElementById("list");
+  if(!L.length){el.innerHTML=`<p class="empty">Nenhuma prova com esses filtros. Tenta outro mês ou volta pra “Tudo”.</p>`;return}
+  const by={};L.forEach(r=>{(by[ym(r)]=by[ym(r)]||[]).push(r)});
+  el.innerHTML=Object.keys(by).sort().map(k=>{
+    const g=by[k],nb=g.filter(r=>r.br).length;
+    return `<section class="month"><h2>${MES[+k.slice(5)-1]} ${k.slice(0,4)} <small>${g.length} prova${g.length>1?"s":""} · ${nb} no Brasil · ${g.length-nb} no exterior</small></h2><div class="list">${g.map(card).join("")}</div></section>`}).join("");
+}
+function renderStats(){
+  const up=R.filter(r=>!isPast(r)),br=R.filter(r=>r.br).length,pa=new Set(R.map(r=>r.c)).size;
+  document.getElementById("stats").innerHTML=`<div><b>${R.length}</b>provas</div><div><b>${up.length}</b>ainda por vir</div><div><b>${br}</b>no Brasil</div><div><b>${pa}</b>países</div>`;
+}
+
+/* ---------- mapa ---------- */
+let world=null,worldErr=false;
+async function loadWorld(){
+  if(world||worldErr)return;
+  try{const res=await fetch("world-50m.json");const t=await res.json();world=topojson.feature(t,t.objects.countries)}
+  catch(e){worldErr=true}
+}
+async function renderMap(){
+  const box=document.getElementById("mapbox");
+  await loadWorld();
+  if(worldErr||!window.d3){box.innerHTML=`<p class="hint" style="padding:20px">Não deu pra carregar o mapa. Usa a visualização em lista.</p>`;return}
+  const W=960,H=st.zoom==="br"?760:500;
+  const L=filtered();
+  const proj=st.zoom==="br"
+    ?d3.geoMercator().fitExtent([[30,30],[W-30,H-30]],world.features.find(f=>f.id==="076"))
+    :d3.geoNaturalEarth1().fitExtent([[10,10],[W-10,H-10]],{type:"Sphere"});
+  const path=d3.geoPath(proj);
+  const pts=L.filter(r=>st.zoom==="world"||r.br).map(r=>({r,p:proj([r.lon,r.lat])}));
+  pts.sort((a,b)=>(a.r.me||0)-(b.r.me||0));
+  const svg=[`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Mapa das provas">`];
+  world.features.forEach(f=>svg.push(`<path class="country${f.id==="076"?" brazil":""}" d="${path(f)}"/>`));
+  pts.forEach(({r,p})=>{
+    const c=r.me?"var(--yellow)":r.br?"var(--forest)":"var(--sky)";
+    svg.push(`<g class="pin${st.sel===r.id?" sel":""}" data-id="${r.id}" tabindex="0" role="button" aria-label="${esc(r.n)}" opacity="${isPast(r)?.5:1}"><circle cx="${p[0]}" cy="${p[1]}" r="${r.me?14:11}" fill="${c}" opacity=".22"/><circle class="o" cx="${p[0]}" cy="${p[1]}" r="${r.me?8:6}" fill="${c}"/></g>`);
+  });
+  svg.push("</svg>");
+  box.innerHTML=svg.join("");
+  box.querySelectorAll(".pin").forEach(g=>{
+    const pick=()=>{st.sel=+g.dataset.id;renderMap();showCard()};
+    g.addEventListener("click",pick);
+    g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick()}});
+  });
+  if(st.sel!==null&&!L.some(r=>r.id===st.sel)){st.sel=null;showCard()}
+}
+function showCard(){
+  document.getElementById("mapCard").innerHTML=st.sel===null?`<p class="hint">Toque num ponto para ver a prova.</p>`:card(R[st.sel]);
+}
+
+/* ---------- controles ---------- */
+function setPressed(sel,attr,val){document.querySelectorAll(sel).forEach(b=>b.setAttribute("aria-pressed",String(b.dataset[attr]===val)))}
+function render(){
+  document.getElementById("listView").hidden=st.view!=="list";
+  document.getElementById("mapView").hidden=st.view!=="map";
+  document.getElementById("vList").setAttribute("aria-pressed",String(st.view==="list"));
+  document.getElementById("vMap").setAttribute("aria-pressed",String(st.view==="map"));
+  if(st.view==="list")renderList();else renderMap();
+}
+const saveView=v=>{try{localStorage.setItem("trail-view",v)}catch(e){}};
+document.getElementById("vList").onclick=()=>{st.view="list";saveView("list");render()};
+document.getElementById("vMap").onclick=()=>{st.view="map";saveView("map");render()};
+document.querySelectorAll("[data-yr]").forEach(b=>b.onclick=()=>{st.yr=b.dataset.yr;setPressed("[data-yr]","yr",st.yr);fillMonths();render()});
+document.querySelectorAll("[data-reg]").forEach(b=>b.onclick=()=>{st.reg=b.dataset.reg;setPressed("[data-reg]","reg",st.reg);if(st.reg==="BR"){st.zoom="br";setPressed("[data-zoom]","zoom","br")}render()});
+document.querySelectorAll("[data-zoom]").forEach(b=>b.onclick=()=>{st.zoom=b.dataset.zoom;setPressed("[data-zoom]","zoom",st.zoom);renderMap()});
+fm.onchange=()=>{st.month=fm.value;render()};
+document.getElementById("fClim").onchange=e=>{st.clim=e.target.value;render()};
+document.getElementById("list").innerHTML=`<p class="empty">Carregando as provas…</p>`;
+fetch("provas.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
+  R=d.provas.map(r=>Object.assign({dist:[]},r));
+  R.sort((a,b)=>a.s.localeCompare(b.s)||(b.me||0)-(a.me||0));
+  R.forEach((r,i)=>r.id=i);
+  if(d.atualizado){const [y,m,dd]=d.atualizado.split("-");document.getElementById("stamp").textContent=`Atualizado em ${dd}/${m}/${y} · revisado toda segunda-feira`}
+  renderStats();fillMonths();render();
+}).catch(()=>{document.getElementById("list").innerHTML=`<p class="empty">Não deu pra carregar as provas agora. Recarrega a página em alguns segundos.</p>`});
+</script>
+
+</html>

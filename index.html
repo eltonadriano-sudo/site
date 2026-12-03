@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bariátrico Maratonista</title>
+<meta name="description" content="Elton Ribeiro, bariátrico, maratonista e ultramaratonista. Calendário de trail, cupons de corrida e Instagram.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: link da bio em coluna única; assinatura, frase, três botões grandes e a trajetória em números */
+:root{
+  --bg:#f3f1ea; --surface:#fbfaf6; --ink:#1b2620; --muted:#5b685f; --line:#d8d6cb;
+  --forest:#1f4d3a; --yellow:#f5c518; --yellow-ink:#1b2620;
+  --f-display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-body:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#111613; --surface:#18201c; --ink:#e8ece6; --muted:#9aa89e; --line:#2c3831;
+  --forest:#6fbf95; --yellow:#f5c518; --yellow-ink:#111613; color-scheme:dark}}
+*{box-sizing:border-box}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;min-height:100vh}
+.wrap{max-width:520px;margin:0 auto;padding:40px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+.hl{background:linear-gradient(transparent 52%,var(--yellow) 52%,var(--yellow) 92%,transparent 92%);padding:0 .08em}
+.badge{width:76px;height:76px;border-radius:50%;background:var(--ink);color:var(--yellow);display:grid;place-items:center;font:800 30px var(--f-display);margin-bottom:16px}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(40px,11vw,56px);line-height:.92;text-transform:uppercase;margin:0 0 6px;letter-spacing:-.01em}
+.handle{font-family:var(--f-mono);font-size:13px;color:var(--muted);margin:0 0 14px}
+.bio{margin:0 0 26px;color:var(--muted);font-size:16px}
+.bio b{color:var(--ink)}
+.links{display:grid;gap:12px}
+.lk{display:flex;align-items:center;gap:14px;padding:16px 18px;border:2px solid var(--ink);border-radius:10px;text-decoration:none;color:var(--ink);background:var(--surface)}
+.lk.main{background:var(--yellow);border-color:var(--yellow);color:var(--yellow-ink)}
+.lk:hover{transform:translateY(-1px)}
+.lk svg{width:26px;height:26px;flex:none}
+.lk strong{display:block;font-family:var(--f-display);font-size:22px;text-transform:uppercase;line-height:1.05}
+.lk span{font-size:13px;opacity:.8}
+.lk .arr{margin-left:auto;font:700 22px var(--f-display)}
+a:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:30px;border-top:2px solid var(--ink);padding-top:14px}
+.nums b{display:block;font-family:var(--f-display);font-size:30px;line-height:1}
+.nums span{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+footer{margin-top:30px;font-size:12px;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){.lk{transition:transform .15s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="badge" aria-hidden="true">BM</div>
+  <h1>Bariátrico <span class="hl">Maratonista</span></h1>
+  <p class="handle">@bariatricomaratonista · Elton Ribeiro</p>
+  <p class="bio">Eu não comecei corredor. Foram 60 quilos ao longo da jornada até os 100 km. <b>O esporte salva, cura e transforma.</b></p>
+
+  <nav class="links" aria-label="Links">
+    <a class="lk main" href="/calendario/">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 20 9 8l4 6 3-4 6 10Z"/><circle cx="17" cy="5" r="2"/></svg>
+      <div><strong>Calendário Trail 2026–27</strong><span>Provas no Brasil e no mundo, com clima e mapa</span></div>
+      <span class="arr" aria-hidden="true">→</span>
+    </a>
+    <a class="lk" href="/cupons/">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4Z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg>
+      <div><strong>Meus cupons</strong><span>Tênis, relógio, provas e suplementação com desconto</span></div>
+      <span class="arr" aria-hidden="true">→</span>
+    </a>
+    <a class="lk" href="https://www.instagram.com/bariatricomaratonista/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+      <div><strong>Instagram</strong><span>Treino, prova e bastidor</span></div>
+      <span class="arr" aria-hidden="true">→</span>
+    </a>
+  </nav>
+
+  <div class="nums">
+    <div><b>10</b><span>maratonas</span></div>
+    <div><b>2</b><span>provas de 50 km</span></div>
+    <div><b>3</b><span>provas de 70 km</span></div>
+    <div><b>1</b><span>de 100 km</span></div>
+  </div>
+
+  <footer>© Elton Ribeiro · @bariatricomaratonista</footer>
+</div>
+</body>
+</html>
