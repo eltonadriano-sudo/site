@@ -292,7 +292,7 @@ const alvo=r=>norm([r.n,r.city,r.reg,r.c,r.circ].join(" "));
 function filtered(){
   if(st.q){const t=norm(st.q).split(/\s+/).filter(Boolean);return R.filter(r=>{const a=alvo(r);return t.every(x=>a.includes(x))})}
   return R.filter(r=>inYear(r)&&(st.reg==="all"||(st.reg==="BR"?r.br:!r.br))&&(!st.month||ym(r)===st.month)&&(!st.clim||climCat(r)===st.clim))}
-const COD={indomit:{re:/indomit/i,code:"ELTON10",txt:"Cupom de desconto da Indomit"}};
+const COD={indomit:{re:/indomit/i,code:"ELTON10",txt:"Cupom de desconto da Indomit"},rtr:{re:/^RTR\b/i,code:"BARIATRICO",txt:"Cupom de desconto da RTR Trail Running"}};
 function cupomDe(r){const t=r.n+" "+(r.circ||"");for(const k in COD)if(COD[k].re.test(t))return COD[k];return null}
 function copiaCupom(b){const c=b.dataset.c;const ok=()=>{b.textContent="Copiado!";setTimeout(()=>b.textContent="Copiar",1500)};if(navigator.clipboard)navigator.clipboard.writeText(c).then(ok,ok);else ok()}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
