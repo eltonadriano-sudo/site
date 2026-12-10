@@ -88,6 +88,8 @@ main .wrap{padding-block:24px 40px}
 .chip.me{background:var(--yellow);color:var(--yellow-ink);font-weight:600}
 .chip.warn{background:none;border:1px solid var(--hot);color:var(--hot)}
 .note{font-size:13px;color:var(--muted);margin:0}
+.insc{display:inline-block;margin-top:8px;font:700 13px var(--f-body);color:var(--yellow-ink);background:var(--yellow);padding:6px 12px;border-radius:999px;text-decoration:none}
+.insc:hover{filter:brightness(.95)}
 .src{font-family:var(--f-mono);font-size:11px;color:var(--muted);margin-top:6px}
 .src a{color:var(--sky)}
 .clima{border-left:1px dashed var(--line);padding-left:16px;font-size:13px}
@@ -246,7 +248,7 @@ footer p{max-width:75ch;margin:0 0 8px}
   <div class="wrap">
     <p><b>Calendário montado por Elton Ribeiro (<a href="https://www.instagram.com/bariatricomaratonista/" target="_blank" rel="noopener">@bariatricomaratonista</a>).</b> Pode compartilhar, só não esquece de dar o crédito.</p>
     <p><b>Como ler o clima:</b> faixa de mínima e máxima típica do mês da prova na região (média histórica aproximada), todas na mesma escala de −5°C a 40°C. Em montanha a temperatura cai cerca de 6°C a cada 1.000 m de subida, então olha a previsão na semana da largada.</p>
-    <p><b>Datas:</b> conferidas nos sites oficiais ou no calendário da Adventuremag em dezembro de 2026. Organizador pode mudar data e percurso; confirma sempre no site da prova antes de se inscrever.</p>
+    <p><b>Datas:</b> cruzadas toda semana com o <a href="https://www.calendariotrailrun.com.br/" target="_blank" rel="noopener">Calendário Trail Run</a> e a <a href="https://www.adventuremag.com.br/calendario/trail-run/" target="_blank" rel="noopener">Adventuremag</a>, e conferidas nos sites oficiais das provas grandes. O botão amarelo leva ao site do organizador. Organizador pode mudar data e percurso; confirma sempre lá antes de se inscrever.</p>
   </div>
 </footer>
 
@@ -304,6 +306,7 @@ function card(r){
       <p class="where">${esc(loc)}</p>
       <div class="chips">${chips}</div>
       ${r.nt?`<p class="note">${esc(r.nt)}</p>`:""}
+      ${r.insc&&/^https?:\/\//.test(r.insc)&&r.warn!=="Cancelado"?`<a class="insc" href="${esc(r.insc)}" target="_blank" rel="noopener nofollow">Site oficial e inscrição ↗</a>`:""}
       <div class="src">Fonte: <a href="${r.src}" target="_blank" rel="noopener">${esc(r.srcN)}</a></div>
     </div>
     <div class="clima">
