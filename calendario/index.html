@@ -86,6 +86,7 @@ main .wrap{padding-block:24px 40px}
 .chip.circ{border:1px solid var(--muted);background:none;color:var(--muted)}
 .chip.done{background:none;border:1px dashed var(--muted);color:var(--muted)}
 .chip.me{background:var(--yellow);color:var(--yellow-ink);font-weight:600}
+.chip.itra{background:#2f6b3a;color:#fff;font-weight:600}
 .chip.utmb{background:#0b1f3a;color:#fff;font-weight:600}
 .chip.warn{background:none;border:1px solid var(--hot);color:var(--hot)}
 .note{font-size:13px;color:var(--muted);margin:0}
@@ -295,6 +296,7 @@ function card(r){
     .concat(r.me?[`<span class="chip me">Eu vou estar lá</span>`]:[])
     .concat(past?[`<span class="chip done">Já rolou</span>`]:[])
     .concat(r.warn?[`<span class="chip warn">${esc(r.warn)}</span>`]:[])
+    .concat(r.itra?[`<span class="chip itra" title="Prova que consta no calendário oficial da ITRA (conta para o ranking)">ITRA</span>`]:[])
     .concat(r.utmb?[`<span class="chip utmb" title="Prova do circuito UTMB World Series (vale para o UTMB Index)">UTMB World Series</span>`]:[])
     .concat([`<span class="chip ${r.br?"br":"wd"}">${r.br?"Brasil":esc(r.c)}</span>`])
     .concat(r.circ?[`<span class="chip circ">${esc(r.circ)}</span>`]:[])
