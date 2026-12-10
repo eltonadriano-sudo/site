@@ -90,6 +90,10 @@ main .wrap{padding-block:24px 40px}
 .chip.utmb{background:#0b1f3a;color:#fff;font-weight:600}
 .chip.warn{background:none;border:1px solid var(--hot);color:var(--hot)}
 .note{font-size:13px;color:var(--muted);margin:0}
+.busca{font:500 13px var(--f-body);padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);min-width:0;flex:1 1 180px;max-width:260px}
+.cupom{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;padding:8px 10px;border:1px dashed var(--yellow);border-radius:10px;font-size:13px}
+.cupom b{font-family:var(--f-mono);background:var(--yellow);color:var(--yellow-ink);padding:2px 8px;border-radius:6px}
+.cupom button{font:600 12px var(--f-body);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:4px 10px;cursor:pointer}
 .insc{display:inline-block;margin-top:8px;font:700 13px var(--f-body);color:var(--yellow-ink);background:var(--yellow);padding:6px 12px;border-radius:999px;text-decoration:none}
 .insc:hover{filter:brightness(.95)}
 .src{font-family:var(--f-mono);font-size:11px;color:var(--muted);margin-top:6px}
@@ -187,6 +191,7 @@ footer p{max-width:75ch;margin:0 0 8px}
       <button id="vList" aria-pressed="true">Lista</button>
       <button id="vMap" aria-pressed="false">Mapa</button>
     </div>
+    <input id="fBusca" class="busca" type="search" placeholder="Buscar prova ou cidade" aria-label="Buscar prova pelo nome" autocomplete="off">
     <div class="seg" role="group" aria-label="Período">
       <button data-yr="next" aria-pressed="true">Próximas</button>
       <button data-yr="2026" aria-pressed="false">2026</button>
@@ -271,7 +276,7 @@ const isPast=r=>(r.e||r.s)<TODAY;
 const climCat=r=>r.tmin<8?"frio":(r.tmax>29?"quente":"ameno");
 const ym=r=>r.s.slice(0,7);
 
-const st={yr:"next",reg:"all",month:"",clim:"",view:"list",zoom:"world",sel:null};
+const st={q:"",yr:"next",reg:"all",month:"",clim:"",view:"list",zoom:"world",sel:null};
 try{if(localStorage.getItem("trail-view")==="map")st.view="map"}catch(e){}
 
 const fm=document.getElementById("fMonth");
@@ -282,7 +287,14 @@ function fillMonths(){
   st.month=keys.includes(cur)?cur:"";fm.value=st.month;
 }
 function inYear(r){return st.yr==="next"?!isPast(r):r.s.startsWith(st.yr)}
-function filtered(){return R.filter(r=>inYear(r)&&(st.reg==="all"||(st.reg==="BR"?r.br:!r.br))&&(!st.month||ym(r)===st.month)&&(!st.clim||climCat(r)===st.clim))}
+const norm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const alvo=r=>norm([r.n,r.city,r.reg,r.c,r.circ].join(" "));
+function filtered(){
+  if(st.q){const t=norm(st.q).split(/\s+/).filter(Boolean);return R.filter(r=>{const a=alvo(r);return t.every(x=>a.includes(x))})}
+  return R.filter(r=>inYear(r)&&(st.reg==="all"||(st.reg==="BR"?r.br:!r.br))&&(!st.month||ym(r)===st.month)&&(!st.clim||climCat(r)===st.clim))}
+const COD={indomit:{re:/indomit/i,code:"ELTON10",txt:"Cupom de desconto da Indomit"}};
+function cupomDe(r){const t=r.n+" "+(r.circ||"");for(const k in COD)if(COD[k].re.test(t))return COD[k];return null}
+function copiaCupom(b){const c=b.dataset.c;const ok=()=>{b.textContent="Copiado!";setTimeout(()=>b.textContent="Copiar",1500)};if(navigator.clipboard)navigator.clipboard.writeText(c).then(ok,ok);else ok()}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 function dateRange(r){
@@ -310,6 +322,7 @@ function card(r){
       <p class="where">${esc(loc)}</p>
       <div class="chips">${chips}</div>
       ${r.nt?`<p class="note">${esc(r.nt)}</p>`:""}
+      ${(()=>{const c=cupomDe(r);return c&&!past&&r.warn!=="Cancelado"?`<div class="cupom">${c.txt}: <b>${c.code}</b> <button type="button" data-c="${c.code}" onclick="copiaCupom(this)">Copiar</button></div>`:""})()}
       ${r.insc&&/^https?:\/\//.test(r.insc)&&r.warn!=="Cancelado"?`<a class="insc" href="${esc(r.insc)}" target="_blank" rel="noopener nofollow">Site oficial e inscrição ↗</a>`:""}
       <div class="src">Fonte: <a href="${r.src}" target="_blank" rel="noopener">${esc(r.srcN)}</a></div>
     </div>
@@ -325,7 +338,7 @@ function card(r){
 }
 function renderList(){
   const L=filtered(),el=document.getElementById("list");
-  if(!L.length){el.innerHTML=`<p class="empty">Nenhuma prova com esses filtros. Tenta outro mês ou volta pra “Tudo”.</p>`;return}
+  if(!L.length){el.innerHTML=`<p class="empty">${st.q?"Nenhuma prova com esse nome. Tenta outra palavra ou só parte do nome.":"Nenhuma prova com esses filtros. Tenta outro mês ou volta pra “Tudo”."}</p>`;return}
   const by={};L.forEach(r=>{(by[ym(r)]=by[ym(r)]||[]).push(r)});
   el.innerHTML=Object.keys(by).sort().map(k=>{
     const g=by[k],nb=g.filter(r=>r.br).length;
@@ -447,6 +460,7 @@ document.querySelectorAll("[data-yr]").forEach(b=>b.onclick=()=>{st.yr=b.dataset
 document.querySelectorAll("[data-reg]").forEach(b=>b.onclick=()=>{st.reg=b.dataset.reg;setPressed("[data-reg]","reg",st.reg);if(st.reg==="BR"){st.zoom="br";setPressed("[data-zoom]","zoom","br")}render()});
 document.querySelectorAll("[data-zoom]").forEach(b=>b.onclick=()=>{st.zoom=b.dataset.zoom;setPressed("[data-zoom]","zoom",st.zoom);mz.t=null;st.uf="";renderMap();showCard()});
 fm.onchange=()=>{st.month=fm.value;render()};
+document.getElementById("fBusca").oninput=e=>{st.q=e.target.value.trim();render()};
 document.getElementById("fClim").onchange=e=>{st.clim=e.target.value;render()};
 document.getElementById("list").innerHTML=`<p class="empty">Carregando as provas…</p>`;
 fetch("provas.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
