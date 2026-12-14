@@ -44,6 +44,11 @@ a:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
 .nums b{display:block;font-family:var(--f-display);font-size:30px;line-height:1}
 .nums span{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
 footer{margin-top:30px;font-size:12px;color:var(--muted)}
+.codes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:-4px 0 2px}
+.code{display:block;text-align:left;border:2px dashed var(--yellow);border-radius:10px;background:var(--surface);color:var(--ink);padding:9px 12px;font:400 12px var(--f-body);cursor:pointer;min-width:0}
+.code b{display:block;font:500 15px var(--f-mono);overflow-wrap:anywhere}
+.code i{font-style:normal;color:var(--muted)}
+.code:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
 @media (prefers-reduced-motion:no-preference){.lk{transition:transform .15s}}
 </style>
 </head>
@@ -55,14 +60,20 @@ footer{margin-top:30px;font-size:12px;color:var(--muted)}
   <p class="bio">Eu não comecei corredor. Foram 60 quilos ao longo da jornada até os 100 km. <b>O esporte salva, cura e transforma.</b></p>
 
   <nav class="links" aria-label="Links">
-    <a class="lk main" href="/calendario/">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 20 9 8l4 6 3-4 6 10Z"/><circle cx="17" cy="5" r="2"/></svg>
-      <div><strong>Calendário Trail 2026–27</strong><span>Provas no Brasil e no mundo, com clima e mapa</span></div>
+    <a class="lk main" href="/cupons/">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4Z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg>
+      <div><strong>Cupons do Bariátrico</strong><span>19 descontos: tênis, relógio, provas e suplementação</span></div>
       <span class="arr" aria-hidden="true">→</span>
     </a>
-    <a class="lk" href="/cupons/">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4Z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg>
-      <div><strong>Meus cupons</strong><span>Tênis, relógio, provas e suplementação com desconto</span></div>
+    <div class="codes">
+      <button type="button" class="code" data-c="ELTON">Liquidz · hidratação<b>ELTON</b><i>toque pra copiar</i></button>
+      <button type="button" class="code" data-c="ELTON">Corra Barato · tênis<b>ELTON</b><i>toque pra copiar</i></button>
+      <button type="button" class="code" data-c="ELTON10">Indomit · provas<b>ELTON10</b><i>toque pra copiar</i></button>
+      <button type="button" class="code" data-c="ELTONRIBEIRO">Insider · roupas<b>ELTONRIBEIRO</b><i>toque pra copiar</i></button>
+    </div>
+    <a class="lk" href="/calendario/">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 20 9 8l4 6 3-4 6 10Z"/><circle cx="17" cy="5" r="2"/></svg>
+      <div><strong>Calendário Trail 2026–27</strong><span>Provas no Brasil e no mundo, com clima e mapa</span></div>
       <span class="arr" aria-hidden="true">→</span>
     </a>
     <a class="lk" href="https://www.instagram.com/bariatricomaratonista/" target="_blank" rel="noopener">
@@ -81,5 +92,8 @@ footer{margin-top:30px;font-size:12px;color:var(--muted)}
 
   <footer>© Elton Ribeiro · @bariatricomaratonista</footer>
 </div>
+<script>
+document.querySelectorAll(".code").forEach(b=>b.onclick=()=>{const t=b.querySelector("i"),ok=()=>{t.textContent="Copiado!";setTimeout(()=>t.textContent="toque pra copiar",1500)};if(navigator.clipboard)navigator.clipboard.writeText(b.dataset.c).then(ok,()=>{t.textContent="Copie o código acima"})});
+</script>
 </body>
 </html>
