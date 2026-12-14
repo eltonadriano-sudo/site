@@ -65,12 +65,7 @@ footer{margin-top:30px;font-size:12px;color:var(--muted)}
       <div><strong>Cupons do Bariátrico</strong><span>19 descontos: tênis, relógio, provas e suplementação</span></div>
       <span class="arr" aria-hidden="true">→</span>
     </a>
-    <div class="codes">
-      <button type="button" class="code" data-c="ELTON">Liquidz · hidratação<b>ELTON</b><i>toque pra copiar</i></button>
-      <button type="button" class="code" data-c="ELTON">Corra Barato · tênis<b>ELTON</b><i>toque pra copiar</i></button>
-      <button type="button" class="code" data-c="ELTON10">Indomit · provas<b>ELTON10</b><i>toque pra copiar</i></button>
-      <button type="button" class="code" data-c="ELTONRIBEIRO">Insider · roupas<b>ELTONRIBEIRO</b><i>toque pra copiar</i></button>
-    </div>
+    <div class="codes" data-destaques aria-label="Cupons em destaque"></div>
     <a class="lk" href="/calendario/">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 20 9 8l4 6 3-4 6 10Z"/><circle cx="17" cy="5" r="2"/></svg>
       <div><strong>Calendário Trail 2026–27</strong><span>Provas no Brasil e no mundo, com clima e mapa</span></div>
@@ -92,8 +87,6 @@ footer{margin-top:30px;font-size:12px;color:var(--muted)}
 
   <footer>© Elton Ribeiro · @bariatricomaratonista</footer>
 </div>
-<script>
-document.querySelectorAll(".code").forEach(b=>b.onclick=()=>{const t=b.querySelector("i"),ok=()=>{t.textContent="Copiado!";setTimeout(()=>t.textContent="toque pra copiar",1500)};if(navigator.clipboard)navigator.clipboard.writeText(b.dataset.c).then(ok,()=>{t.textContent="Copie o código acima"})});
-</script>
+<script src="/destaques.js"></script>
 </body>
 </html>

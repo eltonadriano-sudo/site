@@ -99,6 +99,17 @@ main .wrap{padding-block:24px 40px}
 .promo span{font-size:13px;color:var(--muted)}
 .promo .cupom{margin:0;border:0;padding:0}
 .promo a{font:600 13px var(--f-body);color:var(--ink)}
+.hero-grid{display:grid;gap:22px}
+.hero-grid>*{min-width:0}
+.destaques{align-self:center;border:2px solid var(--ink);border-radius:14px;background:var(--surface);padding:16px}
+.destaques h2{font-family:var(--f-display);font-size:26px;text-transform:uppercase;line-height:1;margin:0 0 4px}
+.destaques p{margin:0 0 12px;font-size:13px;color:var(--muted)}
+.destaques .codes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.destaques .code{text-align:left;border:2px dashed var(--yellow);border-radius:10px;background:var(--bg);color:var(--ink);padding:9px 12px;font:400 12px var(--f-body);cursor:pointer;min-width:0}
+.destaques .code b{display:block;font:600 16px var(--f-mono);overflow-wrap:anywhere;margin:2px 0}
+.destaques .code i{font-style:normal;color:var(--muted)}
+.destaques .todos{display:block;text-align:center;margin-top:12px;font:700 13px var(--f-body);color:var(--yellow-ink);background:var(--yellow);border-radius:999px;padding:10px;text-decoration:none}
+@media (min-width:900px){.hero-grid{grid-template-columns:minmax(0,1fr) 380px;gap:36px}}
 .insc{display:inline-block;margin-top:8px;font:700 13px var(--f-body);color:var(--yellow-ink);background:var(--yellow);padding:6px 12px;border-radius:999px;text-decoration:none}
 .insc:hover{filter:brightness(.95)}
 .src{font-family:var(--f-mono);font-size:11px;color:var(--muted);margin-top:6px}
@@ -172,7 +183,8 @@ footer p{max-width:75ch;margin:0 0 8px}
       <path d="M-20 190 C250 140 390 180 540 150 S800 56 1220 98"/>
     </g>
   </svg>
-  <div class="wrap">
+  <div class="wrap hero-grid">
+    <div>
     <div class="sig">
       <div class="mono-badge" aria-hidden="true">BM</div>
       <div class="who"><b>Bariátrico Maratonista</b><a href="https://www.instagram.com/bariatricomaratonista/" target="_blank" rel="noopener">@bariatricomaratonista · Elton Ribeiro</a></div>
@@ -187,8 +199,16 @@ footer p{max-width:75ch;margin:0 0 8px}
     </div>
     <div class="stats" id="stats"></div>
     <p class="stamp" id="stamp"></p>
+    </div>
+    <aside class="destaques" aria-label="Cupons em destaque">
+      <h2>Cupons do Bariátrico</h2>
+      <p>Desconto pra sua próxima prova. Toque pra copiar.</p>
+      <div class="codes" data-destaques></div>
+      <a class="todos" href="/cupons/">Ver todos os cupons →</a>
+    </aside>
   </div>
 </header>
+<script src="/destaques.js"></script>
 
 <div class="bar">
   <div class="wrap">
@@ -341,22 +361,7 @@ function card(r){
     </div>
   </article>`;
 }
-const PROMOS=[
-  ["Hidratação pra prova","Liquidz","ELTON"],
-  ["Tênis de corrida","Corra Barato","ELTON"],
-  ["Energia na trilha","Bananinha Paraibuna","BPELTON15"],
-  ["Equipamento de trail","Azteq","ELTON"],
-  ["Relógio GPS","Coros","ELTON"],
-  ["Inscrição de prova","Indomit","ELTON10"],
-  ["Roupa de tecnologia","Insider","ELTONRIBEIRO"],
-  ["Tênis de trail","NNormal · Wildrun","ELTON"],
-  ["Óculos esportivo","Baixa Pace","ELTON10"],
-  ["Suas fotos de prova","Foto PBR","ELTON10"],
-  ["Tênis 361°","361° Brasil","ELTON10"],
-  ["Loja de esportes","Centauro","ERBM"],
-  ["Acessórios de treino","Fiber","ELTON"],
-  ["Botas e calçados outdoor","Macboot","BARIATRICO"]];
-function promo(i){const [t,m,c]=PROMOS[i%PROMOS.length];
+function promo(i){const L=window.CUPONS||[];if(!L.length)return "";const [t,m,c]=L[((window.CUPOM_INICIO||0)+4+i)%L.length];
   return `<aside class="promo" aria-label="Cupom do Bariátrico"><div><strong>${t}: ${m}</strong><span>Cupom do Bariátrico pra sua próxima prova · <a href="/cupons/">ver todos os cupons</a></span></div><div class="cupom"><b>${c}</b> <button type="button" data-c="${c}" onclick="copiaCupom(this)">Copiar</button></div></aside>`}
 function renderList(){
   const L=filtered(),el=document.getElementById("list");
