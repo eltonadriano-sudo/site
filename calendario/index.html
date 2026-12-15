@@ -86,6 +86,7 @@ main .wrap{padding-block:24px 40px}
 .chip.circ{border:1px solid var(--muted);background:none;color:var(--muted)}
 .chip.done{background:none;border:1px dashed var(--muted);color:var(--muted)}
 .chip.me{background:var(--yellow);color:var(--yellow-ink);font-weight:600}
+.chip.by{background:#7a3b12;color:#fff;font-weight:600}
 .chip.itra{background:#2f6b3a;color:#fff;font-weight:600}
 .chip.utmb{background:#0b1f3a;color:#fff;font-weight:600}
 .chip.warn{background:none;border:1px solid var(--hot);color:var(--hot)}
@@ -228,6 +229,7 @@ footer p{max-width:75ch;margin:0 0 8px}
       <button data-reg="W" aria-pressed="false">Mundo</button>
     </div>
     <select id="fMonth" aria-label="Mês"><option value="">Todos os meses</option></select>
+    <select id="fTipo" aria-label="Tipo de prova"><option value="">Trail e Backyard</option><option value="trail">Só trail</option><option value="backyard">Só Backyard</option></select>
     <select id="fClim" aria-label="Clima">
       <option value="">Qualquer clima</option>
       <option value="frio">Frio (mín. abaixo de 8°C)</option>
@@ -301,7 +303,7 @@ const isPast=r=>(r.e||r.s)<TODAY;
 const climCat=r=>r.tmin<8?"frio":(r.tmax>29?"quente":"ameno");
 const ym=r=>r.s.slice(0,7);
 
-const st={q:"",yr:"next",reg:"all",month:"",clim:"",view:"list",zoom:"world",sel:null};
+const st={tipo:"",q:"",yr:"next",reg:"all",month:"",clim:"",view:"list",zoom:"world",sel:null};
 try{if(localStorage.getItem("trail-view")==="map")st.view="map"}catch(e){}
 
 const fm=document.getElementById("fMonth");
@@ -316,7 +318,7 @@ const norm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLo
 const alvo=r=>norm([r.n,r.city,r.reg,r.c,r.circ].join(" "));
 function filtered(){
   if(st.q){const t=norm(st.q).split(/\s+/).filter(Boolean);return R.filter(r=>{const a=alvo(r);return t.every(x=>a.includes(x))})}
-  return R.filter(r=>inYear(r)&&(st.reg==="all"||(st.reg==="BR"?r.br:!r.br))&&(!st.month||ym(r)===st.month)&&(!st.clim||climCat(r)===st.clim))}
+  return R.filter(r=>inYear(r)&&(st.reg==="all"||(st.reg==="BR"?r.br:!r.br))&&(!st.month||ym(r)===st.month)&&(!st.clim||climCat(r)===st.clim)&&(!st.tipo||(st.tipo==="backyard"?r.backyard:!r.backyard)))}
 const COD={indomit:{re:/indomit/i,code:"ELTON10",txt:"Cupom de desconto da Indomit"},rtr:{re:/^RTR\b/i,code:"BARIATRICO",txt:"Cupom de desconto da RTR Trail Running"}};
 function cupomDe(r){const t=r.n+" "+(r.circ||"");for(const k in COD)if(COD[k].re.test(t))return COD[k];return null}
 function copiaCupom(b){const c=b.dataset.c;const ok=()=>{b.textContent="Copiado!";setTimeout(()=>b.textContent="Copiar",1500)};if(navigator.clipboard)navigator.clipboard.writeText(c).then(ok,ok);else ok()}
@@ -333,6 +335,7 @@ function card(r){
     .concat(r.me?[`<span class="chip me">Eu vou estar lá</span>`]:[])
     .concat(past?[`<span class="chip done">Já rolou</span>`]:[])
     .concat(r.warn?[`<span class="chip warn">${esc(r.warn)}</span>`]:[])
+    .concat(r.backyard?[`<span class="chip by" title="Formato Backyard: uma volta a cada hora, vence quem ficar por último">Backyard</span>`]:[])
     .concat(r.itra?[`<span class="chip itra" title="Prova que consta no calendário oficial da ITRA (conta para o ranking)">ITRA</span>`]:[])
     .concat(r.utmb?[`<span class="chip utmb" title="Prova do circuito UTMB World Series (vale para o UTMB Index)">UTMB World Series</span>`]:[])
     .concat([`<span class="chip ${r.br?"br":"wd"}">${r.br?"Brasil":esc(r.c)}</span>`])
@@ -488,6 +491,7 @@ document.querySelectorAll("[data-reg]").forEach(b=>b.onclick=()=>{st.reg=b.datas
 document.querySelectorAll("[data-zoom]").forEach(b=>b.onclick=()=>{st.zoom=b.dataset.zoom;setPressed("[data-zoom]","zoom",st.zoom);mz.t=null;st.uf="";renderMap();showCard()});
 fm.onchange=()=>{st.month=fm.value;render()};
 document.getElementById("fBusca").oninput=e=>{st.q=e.target.value.trim();render()};
+document.getElementById("fTipo").onchange=e=>{st.tipo=e.target.value;render()};
 document.getElementById("fClim").onchange=e=>{st.clim=e.target.value;render()};
 document.getElementById("list").innerHTML=`<p class="empty">Carregando as provas…</p>`;
 fetch("provas.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
