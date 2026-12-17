@@ -134,7 +134,9 @@ const CATS=[
  {id:"provas",t:"Provas e eventos",short:"Provas",items:[
   ["Indomit","indomit.trail","ELTON10","Provas de trail"],
   ["Maratona de Belo Horizonte","maratonaoficialdebelohorizonte","ELTON","Inscrição"],
-  ["Iguana Sports","iguanasports","BARIATRICO10","Provas e circuitos"]]},
+  ["Iguana Sports","iguanasports","BARIATRICO10","Provas e circuitos"],
+  ["PGUTC · Pedra Grande Ultra Trail Challenge","https://pedragrandetrailrunners.com.br/pgutc","BARIATRICO PGUTC","Atibaia (SP), 13 a 16 mai 2027. Use o cupom na hora da inscrição"],
+  ["Mons Ultra Trail Urubici","https://monsultratrail.com.br/urubici/","ELTON10","Urubici (SC), 1 e 2 mai 2027. 10% de desconto"]]},
  {id:"cuidados",t:"Cuidados pessoais",short:"Cuidados",items:[
   ["Manual","manual.com.br","BARIATRICO","Saúde masculina"],
   ["Peak Beauty","peakbeautybr","ELTON","Cuidados com a pele"]]},
@@ -162,7 +164,7 @@ function render(){
       <div class="tk">
         <div class="info">
           <div class="name">${esc(n)}</div>
-          <a class="handle" href="https://www.instagram.com/${encodeURI(h)}/" target="_blank" rel="noopener">@${esc(h)}</a>
+          <a class="handle" href="${/^https?:/.test(h)?esc(h):"https://www.instagram.com/"+encodeURI(h)+"/"}" target="_blank" rel="noopener">${/^https?:/.test(h)?esc(h.replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,"")):"@"+esc(h)}</a>
           <div class="what">${esc(w)}</div>
         </div>
         <div class="cut">
