@@ -136,6 +136,14 @@ main .wrap{padding-block:24px 40px}
 .zoomctl button:last-child{border-bottom:0}
 .zoomctl button:hover{background:var(--chipbg)}
 .maphint{margin:8px 0 0}
+#mapPop{position:fixed;z-index:20;right:16px;top:72px;width:390px;max-height:calc(100vh - 90px);display:flex;flex-direction:column;background:var(--surface);border:2px solid var(--ink);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.28)}
+#mapPop[hidden]{display:none}
+#mapPop .pophead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-bottom:1px solid var(--line);font:700 12px var(--f-mono);text-transform:uppercase;color:var(--muted)}
+#mapPop .pophead button{font:700 13px var(--f-body);border:0;border-radius:999px;background:var(--ink);color:var(--surface);padding:8px 14px;cursor:pointer}
+#mapPop .popbody{overflow:auto;overscroll-behavior:contain;min-height:0}
+#mapPop .race{grid-template-columns:76px minmax(0,1fr);gap:12px;border:0;border-radius:0}
+#mapPop .clima{grid-column:1/-1;border-left:0;padding-left:0;border-top:1px dashed var(--line);padding-top:10px}
+@media (max-width:760px){#mapPop{left:0;right:0;top:auto;bottom:0;width:auto;max-height:56vh;border-radius:16px 16px 0 0;border-width:2px 0 0;padding-bottom:env(safe-area-inset-bottom,0px)}}
 .mapbox .country,.mapbox .uf{vector-effect:non-scaling-stroke}
 .mapbox .uf{fill:none;stroke:color-mix(in srgb,var(--forest) 55%,var(--land));stroke-width:.8;pointer-events:none}
 .mapbox .uf.on{fill:color-mix(in srgb,var(--yellow) 30%,transparent);stroke:var(--ink);stroke-width:1.6}
@@ -262,6 +270,7 @@ footer p{max-width:75ch;margin:0 0 8px}
       </div>
       <p class="hint maphint">Use + e −, a rolagem do mouse ou dois dedos pra dar zoom. Arraste pra navegar.</p>
       <div id="mapCard"><p class="hint">Toque num ponto para ver a prova.</p></div>
+      <div id="mapPop" role="dialog" aria-label="Prova selecionada" hidden><div class="pophead"><span>Prova selecionada</span><button type="button" id="popClose">Fechar ✕</button></div><div class="popbody" id="popBody"></div></div>
     </div>
   </section>
 </main>
@@ -456,8 +465,9 @@ function zoomToUF(u){
   mz.svg.transition().duration(600).call(mz.zoom.transform,t);
 }
 function showCard(){
-  const el=document.getElementById("mapCard");
-  if(st.sel!==null){el.innerHTML=card(R[st.sel]);return}
+  const el=document.getElementById("mapCard"),pop=document.getElementById("mapPop");
+  pop.hidden=st.sel===null;
+  if(st.sel!==null){const b=document.getElementById("popBody");b.innerHTML=card(R[st.sel]);b.scrollTop=0}
   if(st.uf){
     const L=filtered().filter(r=>r.br&&r.reg===st.uf);
     el.innerHTML=`<h3 class="ufhead">${UFNOME[st.uf]}: ${L.length} prova${L.length===1?"":"s"}</h3>`+(L.length?`<div class="list">${L.map(card).join("")}</div>`:`<p class="hint">Nenhuma prova nesse estado com os filtros atuais.</p>`);
@@ -465,6 +475,9 @@ function showCard(){
   }
   el.innerHTML=`<p class="hint">Toque num ponto para ver a prova, ou escolha um estado.</p>`;
 }
+function fechaPop(){st.sel=null;document.querySelectorAll("#mapbox .pin.sel").forEach(p=>p.classList.remove("sel"));showCard()}
+document.getElementById("popClose").onclick=fechaPop;
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&st.sel!==null)fechaPop()});
 document.getElementById("zIn").onclick=()=>zoomBy(1.8);
 document.getElementById("zOut").onclick=()=>zoomBy(1/1.8);
 document.getElementById("zReset").onclick=()=>{st.uf="";mz.t=null;document.getElementById("fUF").value="";if(mz.svg){mz.svg.selectAll(".uf").classed("on",false);mz.svg.transition().duration(400).call(mz.zoom.transform,d3.zoomIdentity)}showCard()};
