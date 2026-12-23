@@ -3,91 +3,95 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/marca/icone.svg" type="image/svg+xml">
 <title>Bariátrico Maratonista</title>
-<meta name="description" content="Elton Ribeiro, bariátrico, maratonista e ultramaratonista. Calendário de trail, cupons de corrida e Instagram.">
+<meta name="description" content="Elton Ribeiro, bariátrico, maratonista e ultramaratonista. Cupons de corrida, calendário de trail e parcerias.">
+<meta name="theme-color" content="#171513">
+<meta property="og:title" content="Bariátrico Maratonista">
+<meta property="og:description" content="Cupons de corrida, calendário de trail e parcerias.">
+<meta property="og:image" content="https://bariatricomaratonista.com.br/parcerias/og-paraty.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
-/* Layout: link da bio em coluna única; assinatura, frase, três botões grandes e a trajetória em números */
-:root{
-  --bg:#f3f1ea; --surface:#fbfaf6; --ink:#1b2620; --muted:#5b685f; --line:#d8d6cb;
-  --forest:#1f4d3a; --yellow:#f5c518; --yellow-ink:#1b2620;
-  --f-display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
-  --f-body:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
-  color-scheme:light;
-}
-@media (prefers-color-scheme: dark){:root{
-  --bg:#111613; --surface:#18201c; --ink:#e8ece6; --muted:#9aa89e; --line:#2c3831;
-  --forest:#6fbf95; --yellow:#f5c518; --yellow-ink:#111613; color-scheme:dark}}
-*{box-sizing:border-box}
-html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;min-height:100vh}
-.wrap{max-width:520px;margin:0 auto;padding:40px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
-.hl{background:linear-gradient(transparent 52%,var(--yellow) 52%,var(--yellow) 92%,transparent 92%);padding:0 .08em}
-.badge{width:76px;height:76px;border-radius:50%;background:var(--ink);color:var(--yellow);display:grid;place-items:center;font:800 30px var(--f-display);margin-bottom:16px}
-h1{font-family:var(--f-display);font-weight:800;font-size:clamp(40px,11vw,56px);line-height:.92;text-transform:uppercase;margin:0 0 6px;letter-spacing:-.01em}
-.handle{font-family:var(--f-mono);font-size:13px;color:var(--muted);margin:0 0 14px}
-.bio{margin:0 0 26px;color:var(--muted);font-size:16px}
-.bio b{color:var(--ink)}
-.links{display:grid;gap:12px}
-.lk{display:flex;align-items:center;gap:14px;padding:16px 18px;border:2px solid var(--ink);border-radius:10px;text-decoration:none;color:var(--ink);background:var(--surface)}
-.lk.main{background:var(--yellow);border-color:var(--yellow);color:var(--yellow-ink)}
-.lk:hover{transform:translateY(-1px)}
+/* Link da bio no visual da canvas da marca (BM / Identidade 2027). Ordem: o que o seguidor procura primeiro, depois marcas, depois redes. */
+:root{--a:#171513;--a2:#211e1b;--o:#f3eee6;--l:#e2691e;--m:#a89f95;color-scheme:dark}
+*{box-sizing:border-box;margin:0;}
+body{background:var(--a);color:var(--o);font:400 16px/1.45 Archivo,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+.pg{display:grid;grid-template-columns:minmax(0,1fr) 39%;grid-template-areas:"txt foto" "nav nav" "pe pe";max-width:640px;margin:0 auto}
+.txt{grid-area:txt;padding:24px 12px 20px 20px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.logo{width:100%;max-width:190px;height:auto;display:block}
+h1,strong.t{font-family:Archivo,'Arial Narrow',sans-serif;font-stretch:68%;font-weight:850;word-spacing:.08em;text-transform:uppercase}
+h1{font-size:clamp(32px,10.6vw,88px);line-height:.95;font-weight:900;white-space:nowrap}
+h1 em{font-style:normal;color:var(--l);display:block}
+.foto{grid-area:foto;position:relative;min-height:250px}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:44% 0}
+.bio{color:var(--m);font:400 14px/1.5 'IBM Plex Mono',monospace} .bio b{color:var(--o);font-weight:600}
+nav{grid-area:nav;padding:20px 20px 0;display:grid;gap:10px}
+.lk{display:flex;align-items:center;gap:14px;padding:13px 16px;border:2px solid var(--o)}
+.lk.main{background:var(--l);border-color:var(--l);color:var(--a)}
 .lk svg{width:26px;height:26px;flex:none}
-.lk strong{display:block;font-family:var(--f-display);font-size:22px;text-transform:uppercase;line-height:1.05}
-.lk span{font-size:13px;opacity:.8}
-.lk .arr{margin-left:auto;font:700 22px var(--f-display)}
-a:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
-footer{margin-top:30px;font-size:12px;color:var(--muted)}
-.codes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:-4px 0 2px}
-.code{display:block;text-align:left;border:2px dashed var(--yellow);border-radius:10px;background:var(--surface);color:var(--ink);padding:9px 12px;font:400 12px var(--f-body);cursor:pointer;min-width:0}
-.code b{display:block;font:500 15px var(--f-mono);overflow-wrap:anywhere}
-.code i{font-style:normal;color:var(--muted)}
-.code:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
-@media (prefers-reduced-motion:no-preference){.lk{transition:transform .15s}}
+.lk strong.t{display:block;font-size:clamp(21px,5.9vw,25px);line-height:1.05}
+.lk span{font-size:15px;display:block;margin-top:2px}
+.lk span.arr{margin-top:0}
+.lk .arr{margin-left:auto;font-size:24px;font-weight:700}
+.lk:hover{background:var(--o);border-color:var(--o);color:var(--a)}
+.codes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:6px}
+.code{text-align:left;border:2px dashed var(--l);background:var(--a2);color:var(--o);padding:8px 12px;font:400 14px/1.35 Archivo,Arial,sans-serif;cursor:pointer;min-width:0;border-radius:0}
+.code span{display:block;min-height:2.7em}
+.code b{display:block;font:600 17px/1.5 'IBM Plex Mono',monospace;overflow-wrap:anywhere}
+.code i{font-style:normal;color:var(--m)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--l);outline-offset:3px}
+.pe{grid-area:pe;padding:22px 20px 36px;color:var(--m);font-size:14px}
+.redes{display:flex;flex-wrap:wrap;gap:0 22px;margin-bottom:10px}
+.redes a{color:var(--o);font-weight:600;font-size:16px;padding:10px 0;text-decoration:underline;text-decoration-color:var(--l);text-underline-offset:5px}
+@media (min-width:900px){
+ .pg{max-width:none;margin:0;min-height:100vh;grid-template-columns:1fr 42%;grid-template-rows:auto auto 1fr;grid-template-areas:"txt foto" "nav foto" "pe foto"}
+ .txt,nav,.pe{width:100%;max-width:640px;margin-left:auto;margin-right:auto}
+ .txt{padding:40px 20px 8px}
+ .foto img{position:sticky;top:0;height:100vh;object-position:44% 0}
+ .code span{min-height:0}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="badge" aria-hidden="true">BM</div>
-  <h1>Bariátrico <span class="hl">Maratonista</span></h1>
-  <p class="handle">@bariatricomaratonista · Elton Ribeiro</p>
-  <p class="bio">Eu não comecei corredor. Foram 60 quilos ao longo da jornada até os 100 km. <b>O esporte salva, cura e transforma.</b></p>
+<div class="pg">
+  <header class="txt">
+    <img class="logo" src="/marca/logo.webp" width="640" height="166" alt="Bariátrico Maratonista">
+    <h1>De 130 kg <em>aos 100 km</em></h1>
+    <p class="bio">Elton Ribeiro. <b>O esporte salva, cura e transforma.</b></p>
+  </header>
+  <div class="foto"><img src="/parcerias/paraty.webp" width="1100" height="1205" alt="Elton sorrindo na chegada da Paraty by UTMB"></div>
 
-  <nav class="links" aria-label="Links">
-    <a class="lk main" id="natal" href="/natal/">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2 5 12h4l-5 7h16l-5-7h4Z"/><path d="M12 19v3"/></svg>
-      <div><strong>Promo de Natal Corra Barato</strong><span>Até 65% off com ELTON · só até 20/12</span></div>
-      <span class="arr" aria-hidden="true">→</span>
-    </a>
-    <script>if(Date.now()>new Date("2026-12-20T23:59:59-03:00").getTime())document.getElementById("natal").remove()</script>
+  <nav aria-label="Links">
     <a class="lk main" href="/cupons/">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4Z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg>
-      <div><strong>Cupons do Bariátrico</strong><span>22 descontos: tênis, relógio, provas e suplementação</span></div>
+      <div><strong class="t">Cupons do Bariátrico</strong><span>Tênis, relógio, provas e suplementação</span></div>
       <span class="arr" aria-hidden="true">→</span>
     </a>
-    <div class="codes" data-destaques aria-label="Cupons em destaque"></div>
+    <div class="codes" data-destaques role="group" aria-label="Cupons em destaque"></div>
     <a class="lk" href="/calendario/">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 20 9 8l4 6 3-4 6 10Z"/><circle cx="17" cy="5" r="2"/></svg>
-      <div><strong>Calendário Trail 2026–27</strong><span>Provas no Brasil e no mundo, com clima e mapa</span></div>
-      <span class="arr" aria-hidden="true">→</span>
-    </a>
-    <a class="lk" href="https://www.instagram.com/bariatricomaratonista/" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
-      <div><strong>Instagram</strong><span>Treino, prova e bastidor</span></div>
+      <div><strong class="t">Calendário Trail <span style="all:unset;white-space:nowrap">2026–27</span></strong><span>Provas no Brasil e no mundo, com clima e mapa</span></div>
       <span class="arr" aria-hidden="true">→</span>
     </a>
     <a class="lk" href="/parcerias/">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>
-      <div><strong>Para marcas</strong><span>Números, formatos de parceria e contato</span></div>
+      <div><strong class="t">Para marcas</strong><span>Números, formatos de parceria e contato</span></div>
       <span class="arr" aria-hidden="true">→</span>
     </a>
   </nav>
 
-
-  <footer>© Elton Ribeiro · @bariatricomaratonista</footer>
+  <footer class="pe">
+    <div class="redes">
+      <a href="https://www.youtube.com/@bariatricomaratonista" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://open.spotify.com/show/1CEUOXIhtLzBIiuyoDOsmi" target="_blank" rel="noopener">Podcast</a>
+      <a href="https://www.tiktok.com/@bariatricomaratonista" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://www.instagram.com/bariatricomaratonista/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+    © Elton Ribeiro
+  </footer>
 </div>
 <script src="/destaques.js"></script>
 </body>

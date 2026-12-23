@@ -1,0 +1,45 @@
+/* Padrão BM / Identidade 2027 (canvas da marca). Carregar por último em cada página.
+   Laranja Trilha #E2691E · Asfalto #171513 · Osso #F3EEE6 · Poeira #6B625A
+   Títulos: Archivo condensada 850. Dados e legendas: IBM Plex Mono. */
+:root:root:root{
+  --bg:#f3eee6; --surface:#fbf8f2; --ink:#171513; --muted:#6b625a; --line:#cfc7bb;
+  --yellow:#e2691e; --yellow-ink:#171513; --forest:#4a433d; --laranja-texto:#d9531e;
+  --sky:#2b6a99; --snow:#7c8fa6; --hot:#b3261e; --red:#b3261e;
+  --land:#ddd5c8; --sea:#eef0ee; --chipbg:#e9e3d9;
+  --f-display:"Archivo","Arial Narrow",sans-serif;
+  --f-body:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  color-scheme:light;
+}
+body{font-size:16px}
+body>header{
+  --bg:#171513; --surface:#211e1b; --ink:#f3eee6; --muted:#a89f95; --line:#3a3632; --forest:#e2691e; --laranja-texto:#e2691e;
+  background:var(--bg); color:var(--ink); border-bottom:0;
+}
+body>header .copy.ok{color:#171513}
+h1,.month h2,section.cat h2,.ufhead,.destaques h2,.promo strong,.cal strong,.outro h2,.stats b,.bib,.bib .d,.bib .m,.temp,
+.p .name,.p .off,.p .to{font-family:"Archivo","Arial Narrow",sans-serif;font-stretch:68%;font-weight:850;letter-spacing:0;word-spacing:.08em}
+h1{line-height:.92;font-size:clamp(54px,12vw,96px);font-weight:900}
+.hl{background:none;padding:0;color:var(--laranja-texto)}
+.outro h2 .hl{color:#e2691e}
+.month h2{font-size:34px}
+section.cat h2{font-size:28px}
+.cal strong,.promo strong{font-size:24px}
+.destaques h2{font-size:30px}
+.stats b{font-size:40px}
+.temp{font-size:26px}
+.p .name{font-size:25px}
+.month h2 small,section.cat h2 small,.p .to small{font-stretch:100%;font-weight:400;letter-spacing:0}
+.race h3{font-family:var(--f-body);font-stretch:88%;font-weight:750;font-size:21px;line-height:1.15;letter-spacing:0}
+.logo{display:block;width:200px;height:auto}
+.sig{justify-content:space-between;flex-wrap:wrap}
+.sig a{font:400 13px var(--f-mono);color:var(--muted)}
+.code,.coupon strong{font-weight:600;letter-spacing:.02em}
+.grad{background:linear-gradient(90deg,#7c8fa6,#2b6a99 28%,#d9b98a 52%,#e2691e 76%,#b3261e)}
+.chip{font-size:12px}
+/* cantos retos */
+.cal,.tk,.copy,.cats button,input[type=search],select,.seg,.btn,.race,.bib,.chip,.cupom,.cupom b,.cupom button,.promo,
+.destaques,.destaques .code,.destaques .todos,.insc,.mapbox,.zoomctl,#mapPop,#mapPop .pophead button,.coupon,.tag,.over,.p,.p .off,.p .buy,.toast{border-radius:0}
+/* recorte do tíquete exatamente sobre a linha tracejada */
+.tk .cut{position:relative}
+.tk .cut::before,.tk .cut::after{right:auto;left:-9px}
