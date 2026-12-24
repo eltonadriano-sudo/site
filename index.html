@@ -42,11 +42,6 @@ nav{grid-area:nav;padding:20px 20px 0;display:grid;gap:10px}
 .lk span.arr{margin-top:0}
 .lk .arr{margin-left:auto;font-size:24px;font-weight:700}
 .lk:hover{background:var(--o);border-color:var(--o);color:var(--a)}
-.codes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:6px}
-.code{text-align:left;border:2px dashed var(--l);background:var(--a2);color:var(--o);padding:8px 12px;font:400 14px/1.35 Archivo,Arial,sans-serif;cursor:pointer;min-width:0;border-radius:0}
-.code span{display:block;min-height:2.7em}
-.code b{display:block;font:600 17px/1.5 'IBM Plex Mono',monospace;overflow-wrap:anywhere}
-.code i{font-style:normal;color:var(--m)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--l);outline-offset:3px}
 .pe{grid-area:pe;padding:22px 20px 36px;color:var(--m);font-size:14px}
 .redes{display:flex;flex-wrap:wrap;gap:0 22px;margin-bottom:10px}
@@ -56,7 +51,6 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--l);outline-offset:3
  .txt,nav,.pe{width:100%;max-width:640px;margin-left:auto;margin-right:auto}
  .txt{padding:40px 20px 8px}
  .foto img{position:sticky;top:0;height:100vh;object-position:44% 0}
- .code span{min-height:0}
 }
 </style>
 </head>
@@ -80,7 +74,6 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--l);outline-offset:3
       <div><strong class="t">Cupons do Bariátrico</strong><span>Tênis, relógio, provas e suplementação</span></div>
       <span class="arr" aria-hidden="true">→</span>
     </a>
-    <div class="codes" data-destaques role="group" aria-label="Cupons em destaque"></div>
     <a class="lk" href="/parcerias/">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>
       <div><strong class="t">Para marcas</strong><span>Números, formatos de parceria e contato</span></div>
@@ -99,6 +92,5 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--l);outline-offset:3
     © Elton Ribeiro
   </footer>
 </div>
-<script src="/destaques.js"></script>
 </body>
 </html>
