@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "Bariátrico Maratonista",
-  "short_name": "Bariátrico",
-  "description": "Calendário de trail com clima e mapa, e cupons de corrida do Elton Ribeiro.",
+  "name": "Calendário Trail",
+  "short_name": "Calendário Trail",
+  "description": "Calendário de trail com clima e mapa, e cupons de corrida. Por Elton Ribeiro, o Bariátrico Maratonista.",
   "lang": "pt-BR",
   "start_url": "/",
   "scope": "/",
