@@ -96,6 +96,8 @@ main .wrap{padding-block:24px 40px}
 .chip.by{background:#7a3b12;color:#fff;font-weight:600}
 .chip.itra{background:#2f6b3a;color:#fff;font-weight:600}
 .chip.utmb{background:#0b1f3a;color:#fff;font-weight:600}
+@media(max-width:600px){.bar select{flex:1 1 calc(50% - 5px);width:0;min-width:0}.bar #fMonth{flex-basis:110px}}
+.idxnota{margin:16px 0 0;font-size:13.5px;color:var(--muted)}
 .chip.warn{background:none;border:1px solid var(--hot);color:var(--hot)}
 .note{font-size:13px;color:var(--muted);margin:0}
 .busca{font:500 13px var(--f-body);padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);min-width:0;flex:1 1 180px;max-width:260px}
@@ -245,6 +247,7 @@ footer p{max-width:75ch;margin:0 0 8px}
     <select id="fMonth" aria-label="Mês"><option value="">Todos os meses</option></select>
     <select id="fTipo" aria-label="Tipo de prova"><option value="">Trail e Backyard</option><option value="trail">Só trail</option><option value="backyard">Só Backyard</option></select>
     <select id="fCupom" aria-label="Onde tenho cupom"><option value="">Todas as provas</option><option value="1">Onde tenho cupom</option></select>
+    <select id="fIdx" aria-label="ITRA e UTMB Index"><option value="">ITRA e UTMB: todas</option><option value="itra">Só ITRA</option><option value="utmb">Só UTMB Index</option></select>
     <select id="fClim" aria-label="Clima">
       <option value="">Qualquer clima</option>
       <option value="frio">Frio (mín. abaixo de 8°C)</option>
@@ -253,6 +256,8 @@ footer p{max-width:75ch;margin:0 0 8px}
     </select>
   </div>
 </div>
+
+<div class="wrap"><p class="idxnota" id="idxNota" role="status" hidden></p></div>
 
 <main>
   <section id="listView"><div class="wrap" id="list"></div></section>
@@ -320,7 +325,7 @@ const isPast=r=>(r.e||r.s)<TODAY;
 const climCat=r=>r.tmin<8?"frio":(r.tmax>29?"quente":"ameno");
 const ym=r=>r.s.slice(0,7);
 
-const st={cupom:"",tipo:"",q:"",yr:"next",reg:"all",month:"",clim:"",view:"list",zoom:"world",sel:null};
+const st={cupom:"",idx:"",tipo:"",q:"",yr:"next",reg:"all",month:"",clim:"",view:"list",zoom:"world",sel:null};
 try{if(localStorage.getItem("trail-view")==="map")st.view="map"}catch(e){}
 
 const fm=document.getElementById("fMonth");
@@ -335,7 +340,8 @@ const norm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLo
 const alvo=r=>norm([r.n,r.city,r.reg,r.c,r.circ].join(" "));
 function filtered(){
   if(st.q){const t=norm(st.q).split(/\s+/).filter(Boolean);return R.filter(r=>{const a=alvo(r);return t.every(x=>a.includes(x))})}
-  return R.filter(r=>inYear(r)&&(st.reg==="all"||(st.reg==="BR"?r.br:!r.br))&&(!st.month||ym(r)===st.month)&&(!st.clim||climCat(r)===st.clim)&&(!st.tipo||(st.tipo==="backyard"?r.backyard:!r.backyard))&&(!st.cupom||cupomDe(r)))}
+  return R.filter(r=>inYear(r)&&(st.reg==="all"||(st.reg==="BR"?r.br:!r.br))&&(!st.month||ym(r)===st.month)&&(!st.clim||climCat(r)===st.clim)&&(!st.tipo||(st.tipo==="backyard"?r.backyard:!r.backyard))&&(!st.cupom||cupomDe(r))&&(!st.idx||(st.idx==="itra"?r.itra:(r.utmb||r.uidx))))}
+const IDXNOTA={itra:"Provas do Brasil que estão no calendário oficial da ITRA. As do exterior ainda não foram conferidas.",utmb:"Provas que estão na lista oficial do UTMB Index, nesta edição ou na mais recente. Confirme com a organização antes de se inscrever."};
 const COD={lptr:{re:/^LPTR (Noturna|Taubaté|Tremembé)/,code:"ULTRAELTONLPTR15",txt:"15% OFF no Circuito Loucos por Trail"},pgutc:{re:/^PGUTC\b/i,code:"BARIATRICO PGUTC",txt:"Cupom na hora da inscrição"},mons:{re:/^Mons Ultra Trail Urubici/i,code:"ELTON10",txt:"10% OFF com o cupom"},indomit:{re:/indomit/i,code:"ELTON10",txt:"Cupom de desconto da Indomit"},rtr:{re:/^RTR\b/i,code:"BARIATRICO",txt:"Cupom de desconto da RTR Trail Running"}};
 function cupomDe(r){const t=r.n+" "+(r.circ||"");for(const k in COD)if(COD[k].re.test(t))return COD[k];return null}
 function copiaCupom(b){const c=b.dataset.c;const ok=()=>{b.textContent="Copiado!";setTimeout(()=>b.textContent="Copiar",1500)};if(navigator.clipboard)navigator.clipboard.writeText(c).then(ok,ok);else ok()}
@@ -354,7 +360,7 @@ function card(r){
     .concat(r.warn?[`<span class="chip warn">${esc(r.warn)}</span>`]:[])
     .concat(r.backyard?[`<span class="chip by" title="Formato Backyard: uma volta a cada hora, vence quem ficar por último">Backyard</span>`]:[])
     .concat(r.itra?[`<span class="chip itra" title="Prova que consta no calendário oficial da ITRA (conta para o ranking)">ITRA</span>`]:[])
-    .concat(r.utmb?[`<span class="chip utmb" title="Prova do circuito UTMB World Series (vale para o UTMB Index)">UTMB World Series</span>`]:[])
+    .concat(r.utmb?[`<span class="chip utmb" title="Prova do circuito UTMB World Series (vale para o UTMB Index)">UTMB World Series</span>`]:r.uidx?[`<span class="chip utmb" title="Prova que está na lista oficial do UTMB Index">UTMB Index</span>`]:[])
     .concat([`<span class="chip ${r.br?"br":"wd"}">${r.br?"Brasil":esc(r.c)}</span>`])
     .concat(r.circ?[`<span class="chip circ">${esc(r.circ)}</span>`]:[])
     .concat(r.dist.length?r.dist.map(d=>`<span class="chip">${esc(d)}</span>`):[`<span class="chip">Distâncias no site da prova</span>`]).join("");
@@ -499,6 +505,7 @@ document.getElementById("fUF").onchange=async e=>{
 /* ---------- controles ---------- */
 function setPressed(sel,attr,val){document.querySelectorAll(sel).forEach(b=>b.setAttribute("aria-pressed",String(b.dataset[attr]===val)))}
 function render(){
+  const nota=document.getElementById("idxNota");nota.hidden=!st.idx||!!st.q;nota.textContent=IDXNOTA[st.idx]||"";
   document.getElementById("listView").hidden=st.view!=="list";
   document.getElementById("mapView").hidden=st.view!=="map";
   document.getElementById("vList").setAttribute("aria-pressed",String(st.view==="list"));
@@ -514,6 +521,7 @@ document.querySelectorAll("[data-zoom]").forEach(b=>b.onclick=()=>{st.zoom=b.dat
 fm.onchange=()=>{st.month=fm.value;render()};
 document.getElementById("fBusca").oninput=e=>{st.q=e.target.value.trim();render()};
 document.getElementById("fCupom").onchange=e=>{st.cupom=e.target.value;render()};
+document.getElementById("fIdx").onchange=e=>{st.idx=e.target.value;render()};
 document.getElementById("fTipo").onchange=e=>{st.tipo=e.target.value;render()};
 document.getElementById("fClim").onchange=e=>{st.clim=e.target.value;render()};
 document.getElementById("list").innerHTML=`<p class="empty">Carregando as provas…</p>`;
