@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grupo de ofertas de corrida | Bariátrico Maratonista</title>
+<meta name="description" content="Ofertas de tênis, relógio, roupa e suplemento para corrida, direto no WhatsApp.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#171513">
+<link rel="icon" href="/marca/icone.svg" type="image/svg+xml">
+
+<script>
+/* ===== FALTA SÓ PREENCHER O PIXEL_ID ===== */
+var LINK_DO_GRUPO = "https://chat.whatsapp.com/LnP4Dobn0R7JNh8nspAbkj";
+var PIXEL_ID      = "COLE_AQUI_O_ID_DO_PIXEL";     // só números
+
+/* true = o Pixel só liga depois que a pessoa aceita o aviso de cookies */
+var PEDIR_CONSENTIMENTO = false;
+/* ========================================== */
+
+var pixelLigado = false;
+function ligarPixel() {
+  if (pixelLigado || !/^\d+$/.test(PIXEL_ID)) return;
+  pixelLigado = true;
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+  document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', PIXEL_ID);
+  fbq('track', 'PageView');
+}
+if (!PEDIR_CONSENTIMENTO) ligarPixel();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#171513;color:#f3eee6;font-family:Archivo,Arial,sans-serif;font-size:18px;line-height:1.5}
+main{max-width:520px;margin:0 auto;padding:24px 20px 40px}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid #f3eee6;outline-offset:3px}
+.marca{display:inline-block;padding:8px 0}
+.marca img{display:block;width:200px;height:auto}
+h1{margin:20px 0 12px;font-stretch:68%;font-weight:900;font-size:clamp(54px,15vw,76px);line-height:.92;word-spacing:.08em;text-transform:uppercase;text-wrap:balance}
+h1 span{color:#e2691e}
+p{margin:0}
+.sub{color:#cfc8bc}
+.botao{display:flex;align-items:center;justify-content:center;min-height:64px;margin:24px 0 10px;padding:12px 20px;background:#e2691e;color:#171513;font-weight:700;font-size:22px;text-decoration:none}
+.botao:hover{background:#f07a30}
+.nota{font-size:15px;color:#b5ada0;text-align:center}
+.kit{display:block;width:100%;height:auto;margin:28px 0}
+footer{padding-top:20px;border-top:1px solid #3a352f;font-size:14px;color:#b5ada0}
+footer p+p{margin-top:10px}
+#aviso{position:fixed;left:0;right:0;bottom:0;padding:16px 20px;background:#f3eee6;color:#171513;font-size:15px}
+#aviso[hidden]{display:none}
+#aviso div{max-width:480px;margin:10px auto 0;display:flex;gap:10px}
+#aviso p{max-width:480px;margin:0 auto}
+#aviso button{flex:1;min-height:44px;border:2px solid #171513;background:transparent;color:#171513;font:700 16px Archivo,Arial,sans-serif;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+  <a class="marca" href="/"><img src="/marca/logo.webp" width="200" height="52" alt="Bariátrico Maratonista"></a>
+  <h1>Monte o kit da prova <span>pagando pouco</span></h1>
+  <p class="sub">Eu mando no grupo as ofertas de tênis, relógio, roupa e suplemento para corrida.</p>
+
+  <a class="botao" id="entrar" href="#">Entrar no grupo</a>
+  <p class="nota" id="nota">Abre direto no seu WhatsApp. Saia quando quiser.</p>
+
+  <img class="kit" src="/grupo/kit.webp" width="1080" height="750" alt="Kit de corrida: dois tênis, boné, relógio GPS, sachês de eletrólitos e bananinha">
+
+  <footer>
+    <p>Alguns links do grupo são de afiliado: posso receber comissão pela sua compra.</p>
+    <p>Esta página usa o Pixel da Meta para medir os resultados dos anúncios.</p>
+  </footer>
+</main>
+
+<div id="aviso" role="region" aria-label="Aviso de cookies" hidden>
+  <p>Uso cookies da Meta para medir meus anúncios. Tudo bem?</p>
+  <div><button type="button" id="recusar">Recusar</button><button type="button" id="aceitar">Aceitar</button></div>
+</div>
+
+<script>
+(function () {
+  var botao = document.getElementById('entrar');
+  var linkOk = /^https:\/\//.test(LINK_DO_GRUPO);
+  var leadEnviado = false;
+  if (linkOk) botao.href = LINK_DO_GRUPO;
+
+  botao.addEventListener('click', function (e) {
+    e.preventDefault();
+    if (!linkOk) {
+      document.getElementById('nota').textContent = 'O link do grupo ainda não foi configurado.';
+      return;
+    }
+    if (pixelLigado && !leadEnviado) {
+      leadEnviado = true;
+      fbq('track', 'Lead', { content_name: 'Grupo de ofertas WhatsApp' });
+    }
+    // espera curta para o evento sair antes de abrir o WhatsApp
+    setTimeout(function () { window.location.href = LINK_DO_GRUPO; }, 400);
+  });
+
+  if (PEDIR_CONSENTIMENTO) {
+    var aviso = document.getElementById('aviso'), escolha = null;
+    try { escolha = localStorage.getItem('cookies-meta'); } catch (err) {}
+    if (escolha === 'sim') ligarPixel();
+    else if (escolha !== 'nao') aviso.hidden = false;
+    var responder = function (r) {
+      try { localStorage.setItem('cookies-meta', r); } catch (err) {}
+      aviso.hidden = true;
+      if (r === 'sim') ligarPixel();
+    };
+    document.getElementById('aceitar').onclick = function () { responder('sim'); };
+    document.getElementById('recusar').onclick = function () { responder('nao'); };
+  }
+})();
+</script>
+</body>
+</html>
