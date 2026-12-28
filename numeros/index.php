@@ -57,6 +57,18 @@ if ($dentro) {
   }
   ksort($dias); arsort($t['cupom']); arsort($t['prova']);
   $ab = $t['abertura']; $in = $t['instalacao'];
+  $totProva = array_sum($t['prova']);
+  // cidade e data de cada prova: a próxima edição ou, se já passou, a última
+  $info = []; $hoje = date('Y-m-d');
+  $cal = json_decode((string)@file_get_contents(__DIR__ . '/../calendario/provas.json'), true);
+  foreach ($cal['provas'] ?? [] as $r) {
+    $nome = $r['n'] ?? ''; $s = $r['s'] ?? '';
+    if ($nome === '' || $s === '') continue;
+    $a = $info[$nome]['s'] ?? '';
+    if ($a !== '' && !($a < $hoje ? $s > $a : ($s >= $hoje && $s < $a))) continue;
+    $reg = $r['reg'] ?? '';
+    $info[$nome] = ['s' => $s, 'l' => ($r['city'] ?? '') . (!empty($r['br']) ? " ($reg)" : ', ' . ($r['c'] ?? ''))];
+  }
 }
 ?><!DOCTYPE html>
 <html lang="pt-BR">
@@ -74,6 +86,7 @@ h1,h2,.v{font-stretch:68%;font-weight:850;text-transform:uppercase;line-height:1
 .per{display:flex;flex-wrap:wrap;gap:8px}.per a{padding:8px 14px;border:2px solid #171513;color:inherit;text-decoration:none;font-weight:700}.per a[aria-current]{background:#171513;color:#f3eee6}
 .cx{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:22px}.cx div{background:#fbf8f2;border:1px solid #cfc7bb;padding:14px 16px}.v{font-size:42px;color:#c9520f;display:block}.cx small{color:#6b625a;display:block}
 table{width:100%;border-collapse:collapse}td,th{padding:8px 6px;border-bottom:1px solid #cfc7bb;text-align:left;overflow-wrap:anywhere}td:last-child,th:last-child{text-align:right;font-family:'IBM Plex Mono',monospace;white-space:nowrap}
+td.pos{width:44px;font-family:'IBM Plex Mono',monospace;color:#c9520f;font-weight:600}td small{display:block;color:#6b625a}td i{display:block;height:6px;margin-top:6px;background:#e2691e;min-width:3px}h2{scroll-margin-top:16px}.cx a{color:inherit;font-weight:700}
 .dica{color:#6b625a;font-size:14px}label{display:block;margin:14px 0 4px;font-weight:700}input{width:100%;padding:12px;font:inherit;border:2px solid #171513;background:#fff}
 button{margin-top:18px;padding:12px 20px;border:0;background:#e2691e;color:#171513;font:700 16px Archivo,Arial,sans-serif;cursor:pointer}.erro{color:#b3261e;font-weight:700}form.l{max-width:380px}
 </style>
@@ -102,14 +115,19 @@ button{margin-top:18px;padding:12px 20px;border:0;background:#e2691e;color:#1715
     <div><span class="v"><?= $n(array_sum($in)) ?></span>instalações<small>Android <?= $n($in['android'] ?? 0) ?> · iPhone <?= $n($in['iphone'] ?? 0) ?> · computador <?= $n($in['computador'] ?? 0) ?></small></div>
     <div><span class="v"><?= $n($ab['app'] ?? 0) ?></span>aberturas pelo app<small><?= $n($ab['navegador'] ?? 0) ?> pelo navegador</small></div>
     <div><span class="v"><?= $n(array_sum($t['cupom'])) ?></span>cupons copiados</div>
-    <div><span class="v"><?= $n(array_sum($t['prova'])) ?></span>cliques em inscrição</div>
+    <div><span class="v"><?= $n(array_sum($t['prova'])) ?></span>cliques em inscrição<small><a href="#provas">ver por prova</a></small></div>
   </div>
   <p class="dica">Aberturas são visitas, não pessoas. No iPhone, a instalação conta na primeira abertura pelo ícone. Cupom copiado não quer dizer compra.</p>
-  <?php foreach (['cupom' => ['Cupons mais copiados', 'Cupom', 'Cópias'], 'prova' => ['Provas mais clicadas', 'Prova', 'Cliques']] as $e => $r): ?>
-  <h2><?= $r[0] ?></h2>
-  <?php if (!$t[$e]): ?><p class="dica">Nada registrado nesse período.</p><?php else: ?>
-  <table><tr><th><?= $r[1] ?></th><th><?= $r[2] ?></th></tr><?php foreach (array_slice($t[$e], 0, 50, true) as $k => $v): ?><tr><td><?= $h($k) ?></td><td><?= $n($v) ?></td></tr><?php endforeach; ?></table>
-  <?php endif; endforeach; ?>
+  <h2 id="provas">Provas com mais cliques em inscrição</h2>
+  <?php if (!$t['prova']): ?><p class="dica">Nada registrado nesse período.</p><?php else: $pos = 0; $maior = max($t['prova']); ?>
+  <p class="dica">Conta cada toque em "Site oficial e inscrição", na lista e no mapa. Clique não quer dizer inscrição feita. Edições da mesma prova aparecem somadas.</p>
+  <table><tr><th>Nº</th><th>Prova</th><th>Cliques</th></tr><?php foreach (array_slice($t['prova'], 0, 50, true) as $k => $v): $pos++; $x = $info[$k] ?? null; ?><tr><td class="pos"><?= $pos ?></td><td><strong><?= $h($k) ?></strong><?php if ($x): ?><small><?= $h($x['l']) ?> · <?= $h(date('d/m/Y', strtotime($x['s']))) ?></small><?php endif; ?><i style="width:<?= round($v / $maior * 100) ?>%"></i></td><td><?= $n($v) ?><small><?= number_format($v / $totProva * 100, 1, ',', '.') ?>%</small></td></tr><?php endforeach; ?></table>
+  <?php if (count($t['prova']) > 50): ?><p class="dica">Mostrando as 50 primeiras de <?= $n(count($t['prova'])) ?> provas clicadas.</p><?php endif; ?>
+  <?php endif; ?>
+  <h2>Cupons mais copiados</h2>
+  <?php if (!$t['cupom']): ?><p class="dica">Nada registrado nesse período.</p><?php else: ?>
+  <table><tr><th>Cupom</th><th>Cópias</th></tr><?php foreach (array_slice($t['cupom'], 0, 50, true) as $k => $v): ?><tr><td><?= $h($k) ?></td><td><?= $n($v) ?></td></tr><?php endforeach; ?></table>
+  <?php endif; ?>
   <h2>Aberturas por dia</h2>
   <?php if (!$dias): ?><p class="dica">Nada registrado nesse período.</p><?php else: ?>
   <table><tr><th>Dia</th><th>App / navegador</th></tr><?php foreach (array_reverse($dias, true) as $dia => $a): ?><tr><td><?= $h(date('d/m/Y', strtotime($dia))) ?></td><td><?= $n($a['app'] ?? 0) ?> / <?= $n($a['navegador'] ?? 0) ?></td></tr><?php endforeach; ?></table>
