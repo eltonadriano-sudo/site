@@ -114,11 +114,13 @@ main .wrap{padding-block:24px 40px}
 .destaques{align-self:center;border:2px solid var(--ink);border-radius:14px;background:var(--surface);padding:16px}
 .destaques h2{font-family:var(--f-display);font-size:26px;text-transform:uppercase;line-height:1;margin:0 0 4px}
 .destaques p{margin:0 0 12px;font-size:13px;color:var(--muted)}
-.destaques .codes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.destaques .code{text-align:left;border:2px dashed var(--yellow);border-radius:10px;background:var(--bg);color:var(--ink);padding:9px 12px;font:400 12px var(--f-body);cursor:pointer;min-width:0}
-.destaques .code b{display:block;font:600 16px var(--f-mono);overflow-wrap:anywhere;margin:2px 0}
-.destaques .code i{font-style:normal;color:var(--muted)}
-.destaques .todos{display:block;text-align:center;margin-top:12px;font:700 13px var(--f-body);color:var(--yellow-ink);background:var(--yellow);border-radius:999px;padding:10px;text-decoration:none}
+.destaques .pcs{display:grid;gap:6px;min-height:356px;align-content:start}
+.destaques .pc{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;text-align:left;border:0;border-bottom:1px solid var(--line,#443d37);background:none;color:var(--ink);padding:5px 0;font:400 12px/1.3 var(--f-body);cursor:pointer}
+.destaques .pc strong{display:block;font-size:15px;line-height:1.2}
+.destaques .pc small{font-size:12px;color:var(--muted)}
+.destaques .pc b{flex:none;border:2px dashed var(--yellow);border-radius:8px;padding:5px 8px;font:600 13px var(--f-mono)}
+.destaques .pc:hover b,.destaques .pc:focus-visible b{background:var(--yellow);color:var(--yellow-ink)}
+.destaques .todos{display:block;width:100%;border:0;cursor:pointer;text-align:center;margin-top:12px;font:700 13px var(--f-body);color:var(--yellow-ink);background:var(--yellow);border-radius:999px;padding:10px;text-decoration:none}
 @media (min-width:900px){.hero-grid{grid-template-columns:minmax(0,1fr) 380px;gap:36px}}
 .insc{display:inline-block;margin-top:8px;font:700 13px var(--f-body);color:var(--yellow-ink);background:var(--yellow);padding:6px 12px;border-radius:999px;text-decoration:none}
 .insc:hover{filter:brightness(.95)}
@@ -217,11 +219,11 @@ footer p{max-width:75ch;margin:0 0 8px}
     <div class="stats" id="stats"></div>
     <p class="stamp" id="stamp"></p>
     </div>
-    <aside class="destaques" aria-label="Cupons em destaque">
-      <h2>Cupons do Bariátrico</h2>
-      <p>Desconto pra sua próxima prova. Toque pra copiar.</p>
-      <div class="codes" data-destaques></div>
-      <a class="todos" href="/cupons/">Ver todos os cupons →</a>
+    <aside class="destaques" aria-label="Cupons de provas">
+      <h2>Cupons de provas</h2>
+      <p>Desconto na inscrição. Toque pra copiar.</p>
+      <div class="pcs" id="pcs"></div>
+      <button type="button" class="todos" id="verCupom">Ver as provas com cupom ↓</button>
     </aside>
   </div>
 </header>
@@ -342,8 +344,13 @@ function filtered(){
   if(st.q){const t=norm(st.q).split(/\s+/).filter(Boolean);return R.filter(r=>{const a=alvo(r);return t.every(x=>a.includes(x))})}
   return R.filter(r=>inYear(r)&&(st.reg==="all"||(st.reg==="BR"?r.br:!r.br))&&(!st.month||ym(r)===st.month)&&(!st.clim||climCat(r)===st.clim)&&(!st.tipo||(st.tipo==="backyard"?r.backyard:!r.backyard))&&(!st.cupom||cupomDe(r))&&(!st.idx||(st.idx==="itra"?r.itra:(r.utmb||r.uidx))))}
 const IDXNOTA={itra:"Provas do Brasil que estão no calendário oficial da ITRA. As do exterior ainda não foram conferidas.",utmb:"Provas que estão na lista oficial do UTMB Index, nesta edição ou na mais recente. Confirme com a organização antes de se inscrever."};
-const COD={lptr:{re:/^LPTR (Noturna|Taubaté|Tremembé)/,code:"ULTRAELTONLPTR15",txt:"15% OFF no Circuito Loucos por Trail"},pgutc:{re:/^PGUTC\b/i,code:"BARIATRICO PGUTC",txt:"Cupom na hora da inscrição"},mons:{re:/^Mons Ultra Trail Urubici/i,code:"ELTON10",txt:"10% OFF com o cupom"},indomit:{re:/indomit/i,code:"ELTON10",txt:"Cupom de desconto da Indomit"},rtr:{re:/^RTR\b/i,code:"BARIATRICO",txt:"Cupom de desconto da RTR Trail Running"},roots:{re:/Roots Racing/i,code:"BARIATRICO",txt:"Cupom de desconto da Roots Racing"},trac:{re:/^TRAC Trail/i,code:"BARIATRICO",txt:"Cupom de desconto da TRAC Trail"}};
+const COD={lptr:{nm:"Circuito LPTR",re:/^LPTR (Noturna|Taubaté|Tremembé)/,code:"ULTRAELTONLPTR15",txt:"15% OFF no Circuito Loucos por Trail"},pgutc:{nm:"PGUTC",re:/^PGUTC\b/i,code:"BARIATRICO PGUTC",txt:"Cupom na hora da inscrição"},mons:{nm:"Mons Ultra Trail",re:/^Mons Ultra Trail Urubici/i,code:"ELTON10",txt:"10% OFF com o cupom"},indomit:{nm:"Indomit",re:/indomit/i,code:"ELTON10",txt:"Cupom de desconto da Indomit"},rtr:{nm:"RTR Trail Running",re:/^RTR\b/i,code:"BARIATRICO",txt:"Cupom de desconto da RTR Trail Running"},roots:{nm:"Roots Racing",re:/Roots Racing/i,code:"BARIATRICO",txt:"Cupom de desconto da Roots Racing"},trac:{nm:"TRAC Trail",re:/^TRAC Trail/i,code:"BARIATRICO",txt:"Cupom de desconto da TRAC Trail"}};
 function cupomDe(r){const t=r.n+" "+(r.circ||"");for(const k in COD)if(COD[k].re.test(t))return COD[k];return null}
+// Quadro do topo: um cupom por organizador, na ordem da próxima prova. Sai sozinho quando não há prova por vir.
+function renderCupons(){const v=[];for(const k in COD){const p=R.filter(r=>!isPast(r)&&cupomDe(r)===COD[k]);if(p.length)v.push([COD[k],p])}
+  v.sort((a,b)=>a[1][0].s.localeCompare(b[1][0].s));
+  document.getElementById("pcs").innerHTML=v.map(([c,p])=>`<button type="button" class="pc" data-c="${esc(c.code)}" aria-label="Copiar cupom ${esc(c.code)}, ${esc(c.nm)}"><span><strong>${esc(c.nm)}</strong><small>${p[0].s.slice(8)}/${p[0].s.slice(5,7)} · ${esc(p[0].city)}${p.length>1?` +${p.length-1}`:""}</small></span><b>${esc(c.code)}</b></button>`).join("");
+  document.querySelectorAll(".pc").forEach(b=>b.onclick=()=>{const t=b.querySelector("b"),m=x=>{t.textContent=x;setTimeout(()=>t.textContent=b.dataset.c,1500)};if(navigator.clipboard)navigator.clipboard.writeText(b.dataset.c).then(()=>m("Copiado!"),()=>{})})}
 function copiaCupom(b){const c=b.dataset.c;const ok=()=>{b.textContent="Copiado!";setTimeout(()=>b.textContent="Copiar",1500)};if(navigator.clipboard)navigator.clipboard.writeText(c).then(ok,ok);else ok()}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
@@ -521,6 +528,7 @@ document.querySelectorAll("[data-zoom]").forEach(b=>b.onclick=()=>{st.zoom=b.dat
 fm.onchange=()=>{st.month=fm.value;render()};
 document.getElementById("fBusca").oninput=e=>{st.q=e.target.value.trim();render()};
 document.getElementById("fCupom").onchange=e=>{st.cupom=e.target.value;render()};
+document.getElementById("verCupom").onclick=()=>{const c=document.getElementById("fCupom"),q=document.getElementById("fBusca");c.value=st.cupom="1";q.value=st.q="";st.view="list";render();document.querySelector(".bar").scrollIntoView({behavior:"smooth"})};
 document.getElementById("fIdx").onchange=e=>{st.idx=e.target.value;render()};
 document.getElementById("fTipo").onchange=e=>{st.tipo=e.target.value;render()};
 document.getElementById("fClim").onchange=e=>{st.clim=e.target.value;render()};
@@ -530,7 +538,7 @@ fetch("provas.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()
   R.sort((a,b)=>a.s.localeCompare(b.s)||(b.me||0)-(a.me||0));
   R.forEach((r,i)=>r.id=i);
   if(d.atualizado){const [y,m,dd]=d.atualizado.split("-");document.getElementById("stamp").textContent=`Atualizado em ${dd}/${m}/${y} · revisado toda segunda-feira`}
-  renderStats();fillMonths();render();
+  renderStats();renderCupons();fillMonths();render();
 }).catch(()=>{document.getElementById("list").innerHTML=`<p class="empty">Não deu pra carregar as provas agora. Recarrega a página em alguns segundos.</p>`});
 </script>
 
