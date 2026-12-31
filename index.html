@@ -52,6 +52,23 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--l);outline-offset:3
  .txt{padding:40px 20px 8px}
  .foto img{position:sticky;top:0;height:100vh;object-position:44% 0}
 }
+/* antes e depois */
+.foto{display:grid;grid-template-rows:1fr;gap:0}
+.foto figure{position:relative;overflow:hidden;min-height:0;margin:0}
+.foto{grid-template-columns:1fr 1fr}.foto .antes{border-right:3px solid var(--l)}
+.foto figcaption{position:absolute;left:0;bottom:0;padding:3px 8px 4px;background:var(--a);color:var(--o);font:600 13px/1.3 'IBM Plex Mono',monospace}
+.foto .depois figcaption{background:var(--l);color:var(--a)}
+.foto .antes img{object-position:50% 40%}
+@media (min-width:900px){
+ .foto{display:block}
+ .foto figure{position:static;overflow:visible}
+ .foto .antes{position:fixed;z-index:1;left:58%;bottom:32px;width:min(16vw,250px);aspect-ratio:540/860;margin-left:20px;border:4px solid var(--a);outline:2px solid var(--o)}
+ .foto .antes img{position:absolute;height:100%}
+ .foto figcaption{font-size:16px;padding:5px 12px 6px}
+ .foto .depois figcaption{position:fixed;left:auto;right:0;bottom:32px}
+}
+@media (max-width:899px){.pg{grid-template-columns:1fr;grid-template-areas:"txt" "foto" "nav" "pe"}.txt{padding:20px 20px 16px;gap:12px}.logo{max-width:170px}h1{font-size:clamp(40px,14vw,88px)}.foto{height:min(76vw,480px);min-height:0}.foto .depois img{object-position:50% 40%}}
+@media (min-width:1280px) and (min-height:740px){.foto .antes{margin-left:-40px}}
 </style>
 </head>
 <body>
@@ -61,7 +78,10 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--l);outline-offset:3
     <h1>De 130 kg <em>aos 100 km</em></h1>
     <p class="bio">Elton Ribeiro. <b>O esporte salva, cura e transforma.</b></p>
   </header>
-  <div class="foto"><img src="/parcerias/paraty.webp" width="1100" height="1205" alt="Elton sorrindo na chegada da Paraty by UTMB"></div>
+  <div class="foto">
+    <figure class="antes"><img src="/marca/antes.webp" width="540" height="860" alt="Elton antes de emagrecer"><figcaption>Antes</figcaption></figure>
+    <figure class="depois"><img src="/parcerias/paraty.webp" width="1100" height="1205" alt="Elton sorrindo na chegada da Paraty by UTMB"><figcaption>Hoje</figcaption></figure>
+  </div>
 
   <nav aria-label="Links">
     <a class="lk" href="/calendario/">
