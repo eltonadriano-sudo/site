@@ -350,7 +350,7 @@ function cupomDe(r){const t=r.n+" "+(r.circ||"");for(const k in COD)if(COD[k].re
 function renderCupons(){const v=[];for(const k in COD){const p=R.filter(r=>!isPast(r)&&cupomDe(r)===COD[k]);if(p.length)v.push([COD[k],p])}
   v.sort((a,b)=>a[1][0].s.localeCompare(b[1][0].s));
   document.getElementById("pcs").innerHTML=v.map(([c,p])=>`<button type="button" class="pc" data-c="${esc(c.code)}" aria-label="Copiar cupom ${esc(c.code)}, ${esc(c.nm)}"><span><strong>${esc(c.nm)}</strong><small>${p[0].s.slice(8)}/${p[0].s.slice(5,7)} · ${esc(p[0].city)}${p.length>1?` +${p.length-1}`:""}</small></span><b>${esc(c.code)}</b></button>`).join("");
-  document.querySelectorAll(".pc").forEach(b=>b.onclick=()=>{const t=b.querySelector("b"),m=x=>{t.textContent=x;setTimeout(()=>t.textContent=b.dataset.c,1500)};if(navigator.clipboard)navigator.clipboard.writeText(b.dataset.c).then(()=>m("Copiado!"),()=>{})})}
+  document.querySelectorAll(".pc").forEach(b=>b.onclick=()=>{const e=new URLSearchParams({e:"cupom",k:b.querySelector("strong").textContent+" ("+b.dataset.c+")"});if(navigator.sendBeacon)navigator.sendBeacon("/c.php",e);const t=b.querySelector("b"),m=x=>{t.textContent=x;setTimeout(()=>t.textContent=b.dataset.c,1500)};if(navigator.clipboard)navigator.clipboard.writeText(b.dataset.c).then(()=>m("Copiado!"),()=>{})})}
 function copiaCupom(b){const c=b.dataset.c;const ok=()=>{b.textContent="Copiado!";setTimeout(()=>b.textContent="Copiar",1500)};if(navigator.clipboard)navigator.clipboard.writeText(c).then(ok,ok);else ok()}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
