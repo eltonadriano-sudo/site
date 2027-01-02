@@ -4,7 +4,7 @@
 const CACHE="bm-v1";
 const BASE=["/","/calendario/","/cupons/"];
 const EXTRA=["/calendario/provas.json","/calendario/br-uf.json","/calendario/world-50m.json",
-  "/destaques.js","/app/app.js?v=1","/marca/marca.css","/marca/logo.webp","/marca/icone.svg","/parcerias/paraty.webp","/app/icone-192.png",
+  "/destaques.js","/app/app.js?v=2","/marca/marca.css","/marca/logo.webp","/marca/icone.svg","/parcerias/paraty.webp","/app/icone-192.png",
   "https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js",
   "https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"];
 const FONTES="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap";

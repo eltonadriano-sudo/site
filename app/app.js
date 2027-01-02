@@ -8,7 +8,7 @@
   function ler(s,k){try{return s.getItem(k)}catch(e){return null}}
   function por(s,k,v){try{s.setItem(k,v)}catch(e){}}
 
-  if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js?v=1").catch(function(){})});
+  if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js?v=2").catch(function(){})});
 
   /* ---------- contagem ---------- */
   function conta(e,k){
@@ -75,7 +75,7 @@
     document.querySelectorAll("[data-instalar]").forEach(function(el){
       var b=document.createElement("button");b.type="button";
       var ic='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 7v8M9 12l3 3 3-3"/></svg>';
-      if(el.dataset.instalar==="inicio"){b.className="lk bm-inst";b.innerHTML=ic+'<div><strong class="t">Instale o app</strong><span>Calendário e cupons no celular, até sem sinal</span></div><span class="arr" aria-hidden="true">+</span>'}
+      if(el.dataset.instalar==="inicio"){b.className="lk bm-inst";b.innerHTML=ic+'<div><strong class="t">Instale o Calendário</strong><span>Calendário e cupons no celular, até sem sinal</span></div><span class="arr" aria-hidden="true">+</span>'}
       else if(el.dataset.instalar==="cupons"){b.className="cal bm-inst";b.innerHTML=ic+'<div><strong>Instale o app</strong><span>Cupons e calendário no celular, até sem sinal</span></div><span class="arr" aria-hidden="true">+</span>'}
       else{b.className="btn ghost bm-inst";b.innerHTML=ic+"Instalar no celular"}
       b.onclick=instalar;el.replaceWith(b);botoes.push(b);
