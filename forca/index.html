@@ -97,6 +97,7 @@ nav svg{display:block;width:24px;height:24px;margin:0 auto 2px}
 .vj{border:0;background:none;padding:0;text-align:left;min-height:44px}.vj small{display:block;color:var(--lt);text-decoration:underline;text-underline-offset:3px}
 svg.an{display:block;width:100%;height:auto;background:var(--a2)}svg.an text{font:600 13px Archivo,sans-serif;fill:#f3eee6}
 .an.gr{margin-bottom:12px;max-height:46vh}.lg{font-size:14px;color:var(--mc)}.lg i{display:inline-block;width:12px;height:12px;background:var(--l);margin-right:8px;vertical-align:-1px}dialog h2{text-wrap:balance}
+.ins{background:var(--l);padding:calc(16px + env(safe-area-inset-top,0px)) 0 16px}.ins .d{font-size:30px}.ins p{margin:6px 0 12px}.ins .b{background:var(--a);border-color:var(--a);color:var(--o)}.ins .dp{border:0;background:none;min-height:48px;padding:0 12px;font-weight:600;text-decoration:underline;text-underline-offset:4px}.ins button:focus-visible{outline-color:var(--a)}
 /* treino em andamento */
 .ap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center;margin:14px 0 18px}.ap.so{display:block}#ses .ap .pr{margin:0}
 .ap button{border:1px solid var(--a3);background:var(--a2);padding:0 0 6px;color:var(--mc);font-size:13px;font-weight:600}
@@ -344,7 +345,7 @@ function vHoje(){
   if(feito.length)c=`<small>${DL[w]}, ${n.getDate()}/${p2(n.getMonth()+1)}</small><h1>Feito por hoje</h1><p>${esc(feito.map(l=>l.n).join(" e "))}. Agora é comer, beber água e dormir.</p>${ses}`;
   else if(t&&!susp)c=`<small>${DL[w]}, cerca de ${dura(t,f.m)} min</small><h1>${esc(t.n)}</h1><p>${esc(t.q)}</p>${ses||`<button class="b p" data-a="ini" data-t="${t.id}">Começar treino</button>`}`;
   else c=`<small>${DL[w]}, ${n.getDate()}/${p2(n.getMonth()+1)}</small><h1>Hoje não tem força</h1><p>Dia de correr ou descansar. O músculo cresce na recuperação.${prox?` Próximo treino: <b>${prox}</b>.`:""}</p>${ses}`;
-  return cab(c,"",`<div class="sem">${sem}</div>`)+
+  return chama()+cab(c,"",`<div class="sem">${sem}</div>`)+
   (t&&!susp&&!feito.length?`<section><div class="w"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="margin:0">No treino</h2>${srcTag(t)}</div>${lista(t,f.m)}</div></section>`:`<section><div class="w"><h2>Treinar mesmo assim</h2><div class="row">${treinos().map(x=>`<button class="b sm" data-a="ini" data-t="${x.id}">${esc(x.n)}</button>`).join("")}</div></div></section>`)+
   `<section class="fase"><div class="w"><div class="d">${f.n}</div><p>${f.d>=0?`<b>${f.d===0?"É hoje":f.d===1?"Falta 1 dia":`Faltam ${f.d} dias`}${S.pnome?" pra "+esc(S.pnome):""}.</b> `:""}${esc(f.t)}</p>${f.d>=0?"":`<p style="margin-top:12px"><button class="b sm" data-a="vai" data-h="mais">Marcar minha prova</button></p>`}</div></section>`;
 }
@@ -388,7 +389,6 @@ function vCiencia(){
 function prot(){const e=$("#pr");if(!e)return;const k=num($("#pp").value);
   e.innerHTML=S.bari?`Depois da bariátrica a conta muda. A diretriz de 2019 fala em no mínimo 60 g por dia, até 1,5 g por kg de <b>peso ideal</b>, e até 2,1 g só em casos individualizados (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11779789/" target="_blank" rel="noopener">revisão de 2025</a>). Sua meta quem define é o nutricionista ou médico que acompanha você, junto com exames e vitaminas.`:k?`Pra ${nf(k)} kg, são cerca de <b>${Math.round(k*1.6)} g por dia</b>. Em 4 refeições, perto de ${Math.round(k*.4)} g em cada. Com doença renal, fale com seu médico antes.`:"Coloque seu peso pra ver a conta."}
 function vMais(){
-  const noApp=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
   return cab("<h1>Mais</h1>")+(noApp?"":`<section><div class="w"><h2>No celular</h2><p>Instale e use na academia até sem sinal.</p><button class="b p" data-a="inst">Instalar no celular</button></div></section>`)+
   `<section><div class="w"><h2>Próxima prova</h2><p>O app reduz os treinos extras conforme a prova chega. Os blocos do treinador não mudam.</p><div class="g2"><label for="pv">Nome<input id="pv" data-c="pnome" value="${esc(S.pnome)}"></label><label for="pd">Data<input id="pd" type="date" data-c="prova" value="${esc(S.prova)}"></label></div><p style="margin-top:12px"><a href="${SITE}/calendario/" target="_blank" rel="noopener">Escolher no Calendário Trail</a></p></div></section>
   <section><div class="w"><h2>Cupons da comunidade</h2><p>Marcas parceiras. Você ganha desconto ou brinde e apoia o meu conteúdo.</p>${["liquidz","insider","strava","coros","fiber"].map(k=>cupom(k)).join("")}<p style="margin-top:14px"><a href="${SITE}/cupons/" target="_blank" rel="noopener">Ver todos os cupons</a></p></div></section>
@@ -476,18 +476,30 @@ function termina(){
 function dlg(t,h,bs,bloq){const d=document.createElement("dialog");d.innerHTML=`<h2>${t}</h2>${h}${bs.map((b,k)=>`<button class="b full${b[2]?" p":""}" data-k="${k}">${b[0]}</button>`).join("")}`;
   d.addEventListener("click",e=>{const b=e.target.closest("button[data-k]:not([data-a])");if(b){const f=bs[b.dataset.k][1],r=f&&f(d);if(r!==false){d.close()}}});
   if(bloq)d.addEventListener("cancel",e=>e.preventDefault());d.addEventListener("close",()=>d.remove());document.body.append(d);d.showModal?d.showModal():d.setAttribute("open","");d.scrollTop=0;return d}
-let pedido=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();pedido=e});
+const le=(s,k)=>{try{return s.getItem(k)}catch(e){return null}},poe=(s,k,v)=>{try{s.setItem(k,v)}catch(e){}};
+const UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),DROID=/Android/.test(UA);
+// O Calendário Trail também abre esta página na janela dele. Pelo ícone do Força não há página anterior; pelo Calendário, há.
+const janela=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+if(janela&&!le(sessionStorage,"forca-casa"))poe(sessionStorage,"forca-casa",document.referrer?"outro":"app");
+const noApp=janela&&(le(sessionStorage,"forca-casa")||(document.referrer?"outro":"app"))==="app";
+let pedido=null;const repinta=()=>{if(tela==="hoje"&&$("#ses").hidden)pinta()};
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();pedido=e;repinta()});
+addEventListener("appinstalled",()=>{pedido=null;poe(localStorage,"forca-instalado","1");repinta()});
+// chamada no topo de Hoje: some com o app instalado; "Agora não" esconde por 7 dias
+function chama(){
+  if(noApp||Date.now()-(+le(localStorage,"forca-depois")||0)<6048e5||!(pedido||((IOS||DROID)&&!le(localStorage,"forca-instalado"))))return"";
+  return`<aside class="ins" aria-label="Instalar o app"><div class="w"><div class="d">Instale no celular</div><p>Abre num toque, até sem sinal na academia. Grátis e sem cadastro.</p><div class="row"><button class="b" data-a="inst">Instalar agora</button><button class="dp" data-a="depois">Agora não</button></div></div></aside>`}
 function instala(){
   if(pedido){const p=pedido;pedido=null;p.prompt();return}
-  const u=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1);
-  dlg("Instale no celular",/Instagram|FBAN|FBAV|TikTok|musical_ly/i.test(u)?"<p>O navegador de dentro de outro app não deixa instalar.</p><ol><li>Toque nos três pontinhos.</li><li>Escolha <b>Abrir no navegador</b>.</li><li>Toque de novo em Instalar.</li></ol>":ios?"<ol><li>No Safari, toque em <b>Compartilhar</b>, o quadrado com a seta.</li><li>Escolha <b>Adicionar à Tela de Início</b>.</li><li>Confirme em <b>Adicionar</b>.</li></ol>":"<ol><li>Abra o menu do navegador, nos três pontinhos.</li><li>Escolha <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</li></ol>",[["Fechar",null,1]]);
+  const u=UA,ios=IOS;
+  dlg("Instale no celular",janela&&!noApp?`<p>Você está dentro do app Calendário. Pra instalar este, abra no ${ios?"Safari":"Chrome"}:</p><p><b>bariatricomaratonista.com.br/forca</b></p>`:/Instagram|FBAN|FBAV|TikTok|musical_ly/i.test(u)?"<p>O navegador de dentro de outro app não deixa instalar.</p><ol><li>Toque nos três pontinhos.</li><li>Escolha <b>Abrir no navegador</b>.</li><li>Toque de novo em Instalar.</li></ol>":ios?"<ol><li>No Safari, toque em <b>Compartilhar</b>, o quadrado com a seta.</li><li>Escolha <b>Adicionar à Tela de Início</b>.</li><li>Confirme em <b>Adicionar</b>.</li></ol>":"<ol><li>Abra o menu do navegador, nos três pontinhos.</li><li>Escolha <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</li></ol>",[["Fechar",null,1]]);
 }
 const nosso=/(^|\.)bariatricomaratonista\.com\.br$/.test(location.hostname);
 function copia(txt,ok,cod){const f=()=>dlg("Copie aqui",`<textarea readonly rows="5" aria-label="Texto pra copiar">${esc(txt)}</textarea>`,[["Fechar",null,1]]);try{navigator.clipboard.writeText(txt).then(()=>toast(ok),f)}catch(e){f()}
   if(cod)registra("cupom",(cod+" · app Força").slice(0,90))}
 /* Contagem anônima do site (/c.php): só o nome do evento. Cargas, peso e histórico nunca saem do aparelho.
    Sem sinal, guarda o evento e manda quando a internet voltar. */
-const FILA="forca-fila",le=(s,k)=>{try{return s.getItem(k)}catch(e){return null}},poe=(s,k,v)=>{try{s.setItem(k,v)}catch(e){}};
+const FILA="forca-fila";
 function registra(e,k){if(!nosso)return;const f=fila();f.push([e,k]);poe(localStorage,FILA,JSON.stringify(f.slice(-50)));manda()}
 function fila(){try{const f=JSON.parse(le(localStorage,FILA));return Array.isArray(f)?f:[]}catch(e){return[]}}
 let mandando=false;
@@ -495,10 +507,11 @@ async function manda(){if(mandando)return;mandando=true;
   try{let f;while((f=fila()).length){await fetch("/c.php",{method:"POST",body:new URLSearchParams({e:f[0][0],k:f[0][1]}),keepalive:true});poe(localStorage,FILA,JSON.stringify(fila().slice(1)))}}catch(e){}
   mandando=false}
 if(nosso){
-  const noApp=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true,u=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1);
   if(!le(sessionStorage,"forca-visita")){poe(sessionStorage,"forca-visita","1");registra("forca_abertura",noApp?"app":"navegador")}
-  if(noApp&&ios&&!le(localStorage,"forca-instalado")){poe(localStorage,"forca-instalado","1");registra("forca_instalacao","iphone")}
-  addEventListener("appinstalled",()=>registra("forca_instalacao",/Android/.test(u)?"android":"computador"));
+  // app que ficou aberto em segundo plano: voltar depois de 30 minutos é uma nova abertura
+  let saiu=0;document.addEventListener("visibilitychange",()=>{if(document.hidden){saiu=Date.now();return}if(saiu&&Date.now()-saiu>18e5)registra("forca_abertura",noApp?"app":"navegador");saiu=0});
+  if(noApp&&IOS&&!le(localStorage,"forca-instalado")){poe(localStorage,"forca-instalado","1");registra("forca_instalacao","iphone")}
+  addEventListener("appinstalled",()=>registra("forca_instalacao",DROID?"android":"computador"));
   addEventListener("online",manda);manda();
 }
 function valido(x){return x&&typeof x==="object"&&Array.isArray(x.log)&&Array.isArray(x.peso)&&x.ed&&typeof x.ed==="object"&&x.log.every(l=>/^\d{4}-\d\d-\d\d$/.test(l.d)&&isFinite(l.t0)&&isFinite(l.min)&&Array.isArray(l.i)&&l.i.every(i=>Array.isArray(i.s)&&i.s.every(y=>typeof y.kg==="number"&&typeof y.r==="number")))&&x.peso.every(p=>/^\d{4}-\d\d-\d\d$/.test(p.d)&&typeof p.k==="number")&&Object.keys(x.ed).every(k=>/^[a-z0-9]+$/.test(k)&&Array.isArray(x.ed[k].i))}
@@ -521,7 +534,7 @@ const A={
  peso:()=>{const k=num($("#pk").value);if(!k||k<30||k>300)return toast("Coloque um peso entre 30 e 300 kg");S.peso=S.peso.filter(p=>p.d!==hoje()).concat({d:hoje(),k}).sort((a,b)=>a.d<b.d?-1:1);if(salva())toast("Peso salvo");pinta()},
  delpeso:b=>{S.peso=S.peso.filter(p=>p.d!==b.dataset.d);salva();pinta()},
  dellog:b=>dlg("Apagar este treino?","<p>Não dá pra desfazer.</p>",[["Apagar",()=>{S.log=S.log.filter(l=>l.t0!=b.dataset.i);salva();pinta()},1],["Cancelar",null]]),
- cupom:b=>{const c=CUP[b.dataset.k];copia(c[2],`Cupom ${c[2]} copiado`,`${c[0]} (${c[2]})`)},inst:instala,
+ cupom:b=>{const c=CUP[b.dataset.k];copia(c[2],`Cupom ${c[2]} copiado`,`${c[0]} (${c[2]})`)},inst:instala,depois:()=>{poe(localStorage,"forca-depois",Date.now());pinta()},
  exp:()=>copia(JSON.stringify(S),"Backup copiado. Cole num lugar seguro"),
  imp:()=>dlg("Restaurar backup",`<p>Cole o texto do backup. Ele substitui o que está neste aparelho.</p><textarea id="bk" rows="5" aria-label="Texto do backup"></textarea>`,[["Restaurar",d=>{let x;try{x=JSON.parse(d.querySelector("#bk").value)}catch(e){}if(!valido(x)){toast("Esse texto não é um backup válido");return false}S=Object.assign(VAZIO(),x,{ses:null});if(salva())toast("Backup restaurado");pinta(1)},1],["Cancelar",null]]),
  zera:()=>dlg("Apagar tudo?","<p>Treinos, cargas e pesos deste aparelho somem. Não dá pra desfazer.</p>",[["Apagar tudo",()=>{S=VAZIO();S.ok=1;salva();pinta(1)},1],["Cancelar",null]])

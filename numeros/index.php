@@ -129,7 +129,7 @@ button{margin-top:18px;padding:12px 20px;border:0;background:#e2691e;color:#1715
     <div><span class="v"><?= $n(array_sum($t['forca_treino'])) ?></span>treinos salvos<small><?= $n(array_sum($t['forca_inicio'])) ?> começados</small></div>
     <div><span class="v"><?= $n($cupomForca) ?></span>cupons copiados<small>já somados no total do site</small></div>
   </div>
-  <p class="dica">Só totais. Cargas, peso e histórico ficam no aparelho de cada pessoa e não chegam aqui. Treino salvo é o que teve pelo menos uma série marcada.</p>
+  <p class="dica">Só totais. Cargas, peso e histórico ficam no aparelho de cada pessoa e não chegam aqui. Treino salvo é o que teve pelo menos uma série marcada. Voltar ao app depois de 30 minutos conta como nova abertura.</p>
   <?php if ($t['forca_inicio'] || $t['forca_treino']): ?>
   <table><tr><th>Treino</th><th>Começados / salvos</th></tr><?php foreach ($treinos as $k => $r): ?><tr><td><?= $h($r) ?></td><td><?= $n($t['forca_inicio'][$k] ?? 0) ?> / <?= $n($t['forca_treino'][$k] ?? 0) ?></td></tr><?php endforeach; ?></table>
   <?php endif; ?>
