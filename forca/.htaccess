@@ -1,0 +1,4 @@
+# App fora da divulgação: abre pelo link direto, mas não entra nos buscadores.
+<IfModule mod_headers.c>
+Header set X-Robots-Tag "noindex, nofollow"
+</IfModule>
