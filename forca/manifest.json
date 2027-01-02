@@ -1,0 +1,18 @@
+{
+  "id": "/forca/",
+  "name": "Força do Bariátrico",
+  "short_name": "Força",
+  "description": "Treino de força pra quem corre, com cronômetro, cargas e a ciência por trás. Por Elton Ribeiro, o Bariátrico Maratonista.",
+  "lang": "pt-BR",
+  "start_url": "/forca/",
+  "scope": "/forca/",
+  "display": "standalone",
+  "background_color": "#171513",
+  "theme_color": "#171513",
+  "categories": ["sports", "fitness", "health"],
+  "icons": [
+    { "src": "icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icone-mask-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
