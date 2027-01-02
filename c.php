@@ -10,7 +10,11 @@ $de = parse_url($_SERVER['HTTP_ORIGIN'] ?? ($_SERVER['HTTP_REFERER'] ?? ''), PHP
 if (!$de || preg_replace('/^www\./', '', strtolower($de)) !== $casa) sai(403);
 if (preg_match('/bot|crawl|spider|slurp|headless|lighthouse|preview/i', $_SERVER['HTTP_USER_AGENT'] ?? 'bot')) sai(204);
 
-$fixos = ['abertura' => ['app', 'navegador'], 'instalacao' => ['android', 'iphone', 'computador']];
+$treinos = ['seg', 'qua', 'pe', 'qui', 'sex'];
+$fixos = ['abertura' => ['app', 'navegador'], 'instalacao' => ['android', 'iphone', 'computador'],
+  // app Força (/forca/): só quantos, nunca cargas, peso corporal ou quem treinou
+  'forca_abertura' => ['app', 'navegador'], 'forca_instalacao' => ['android', 'iphone', 'computador'],
+  'forca_inicio' => $treinos, 'forca_treino' => $treinos];
 $e = $_POST['e'] ?? ''; $k = $_POST['k'] ?? '';
 if (!is_string($e) || !is_string($k)) sai(400);
 if (isset($fixos[$e])) { if (!in_array($k, $fixos[$e], true)) sai(400); }

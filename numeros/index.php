@@ -46,18 +46,22 @@ if ($dentro) {
   $op = ['7' => '7 dias', '30' => '30 dias', '90' => '90 dias', 'tudo' => 'Tudo'];
   $p = isset($op[$_GET['p'] ?? '']) ? (string)$_GET['p'] : '30';
   $desde = $p === 'tudo' ? '0000' : date('Y-m-d', strtotime('-' . ((int)$p - 1) . ' days'));
-  $t = ['abertura' => [], 'instalacao' => [], 'cupom' => [], 'prova' => []]; $dias = [];
+  $t = ['abertura' => [], 'instalacao' => [], 'cupom' => [], 'prova' => [], 'forca_abertura' => [], 'forca_instalacao' => [], 'forca_inicio' => [], 'forca_treino' => []]; $dias = [];
   foreach (glob("$dir/????-??.json") ?: [] as $arq) {
     if (basename($arq, '.json') < substr($desde, 0, 7)) continue;
     foreach (json_decode(file_get_contents($arq), true) ?: [] as $dia => $evs) {
       if ($dia < $desde) continue;
-      $dias[$dia] = $evs['abertura'] ?? [];
+      if (!empty($evs['abertura'])) $dias[$dia] = $evs['abertura'];
       foreach ($evs as $e => $ks) foreach ($ks as $k => $v) $t[$e][$k] = ($t[$e][$k] ?? 0) + $v;
     }
   }
   ksort($dias); arsort($t['cupom']); arsort($t['prova']);
   $ab = $t['abertura']; $in = $t['instalacao'];
   $totProva = array_sum($t['prova']);
+  // app Força: os cupons dele chegam com " · app Força" no fim do nome
+  $fa = $t['forca_abertura']; $fi = $t['forca_instalacao'];
+  $cupomForca = array_sum(array_filter($t['cupom'], fn($k) => substr((string)$k, -strlen(' · app Força')) === ' · app Força', ARRAY_FILTER_USE_KEY));
+  $treinos = ['seg' => 'Superior e core', 'qua' => 'Pernas e salto', 'pe' => 'Pé forte', 'qui' => 'Quadril e core', 'sex' => 'Músculo extra'];
   // cidade e data de cada prova: a próxima edição ou, se já passou, a última
   $info = []; $hoje = date('Y-m-d');
   $cal = json_decode((string)@file_get_contents(__DIR__ . '/../calendario/provas.json'), true);
@@ -118,6 +122,17 @@ button{margin-top:18px;padding:12px 20px;border:0;background:#e2691e;color:#1715
     <div><span class="v"><?= $n(array_sum($t['prova'])) ?></span>cliques em inscrição<small><a href="#provas">ver por prova</a></small></div>
   </div>
   <p class="dica">Aberturas são visitas, não pessoas. No iPhone, a instalação conta na primeira abertura pelo ícone. Cupom copiado não quer dizer compra.</p>
+  <h2 id="forca">App Força</h2>
+  <div class="cx">
+    <div><span class="v"><?= $n(array_sum($fi)) ?></span>instalações<small>Android <?= $n($fi['android'] ?? 0) ?> · iPhone <?= $n($fi['iphone'] ?? 0) ?> · computador <?= $n($fi['computador'] ?? 0) ?></small></div>
+    <div><span class="v"><?= $n($fa['app'] ?? 0) ?></span>aberturas pelo app<small><?= $n($fa['navegador'] ?? 0) ?> pelo navegador</small></div>
+    <div><span class="v"><?= $n(array_sum($t['forca_treino'])) ?></span>treinos salvos<small><?= $n(array_sum($t['forca_inicio'])) ?> começados</small></div>
+    <div><span class="v"><?= $n($cupomForca) ?></span>cupons copiados<small>já somados no total do site</small></div>
+  </div>
+  <p class="dica">Só totais. Cargas, peso e histórico ficam no aparelho de cada pessoa e não chegam aqui. Treino salvo é o que teve pelo menos uma série marcada.</p>
+  <?php if ($t['forca_inicio'] || $t['forca_treino']): ?>
+  <table><tr><th>Treino</th><th>Começados / salvos</th></tr><?php foreach ($treinos as $k => $r): ?><tr><td><?= $h($r) ?></td><td><?= $n($t['forca_inicio'][$k] ?? 0) ?> / <?= $n($t['forca_treino'][$k] ?? 0) ?></td></tr><?php endforeach; ?></table>
+  <?php endif; ?>
   <h2 id="provas">Provas com mais cliques em inscrição</h2>
   <?php if (!$t['prova']): ?><p class="dica">Nada registrado nesse período.</p><?php else: $pos = 0; $maior = max($t['prova']); ?>
   <p class="dica">Conta cada toque em "Site oficial e inscrição", na lista e no mapa. Clique não quer dizer inscrição feita. Edições da mesma prova aparecem somadas.</p>
@@ -128,7 +143,7 @@ button{margin-top:18px;padding:12px 20px;border:0;background:#e2691e;color:#1715
   <?php if (!$t['cupom']): ?><p class="dica">Nada registrado nesse período.</p><?php else: ?>
   <table><tr><th>Cupom</th><th>Cópias</th></tr><?php foreach (array_slice($t['cupom'], 0, 50, true) as $k => $v): ?><tr><td><?= $h($k) ?></td><td><?= $n($v) ?></td></tr><?php endforeach; ?></table>
   <?php endif; ?>
-  <h2>Aberturas por dia</h2>
+  <h2>Aberturas do site por dia</h2>
   <?php if (!$dias): ?><p class="dica">Nada registrado nesse período.</p><?php else: ?>
   <table><tr><th>Dia</th><th>App / navegador</th></tr><?php foreach (array_reverse($dias, true) as $dia => $a): ?><tr><td><?= $h(date('d/m/Y', strtotime($dia))) ?></td><td><?= $n($a['app'] ?? 0) ?> / <?= $n($a['navegador'] ?? 0) ?></td></tr><?php endforeach; ?></table>
   <?php endif; ?>
